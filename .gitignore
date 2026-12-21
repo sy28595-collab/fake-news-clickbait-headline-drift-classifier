@@ -1,28 +1,46 @@
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
 
-# Virtual Environment
+# Python Virtual Environment
 .venv/
 venv/
 env/
 
 # Environment Variables
 .env
+.env.*
+!.env.example
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints/
+
+# Node.js
+node_modules/
+.next/
+out/
+dist/
+
+# Build and Cache
+.cache/
+*.log
+
+# ML Models
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.safetensors
+*.onnx
+
+# Raw and processed datasets
+backend/data/raw/*
+backend/data/processed/*
+
+# OS
+.DS_Store
+Thumbs.db
 
 # IDE
 .vscode/
-
-# Generated Model Files
-*.pkl
-*.joblib
-
-# Logs
-*.log
-
-# OS Files
-.DS_Store
-Thumbs.db
