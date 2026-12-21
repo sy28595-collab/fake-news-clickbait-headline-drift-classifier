@@ -1,0 +1,35 @@
+# Data Processing
+numpy
+pandas
+
+# Machine Learning
+scikit-learn
+joblib
+
+# NLP
+nltk
+spacy
+
+# Deep Learning and Transformers
+torch
+transformers
+sentence-transformers
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# API Development
+fastapi
+uvicorn
+pydantic
+
+# Frontend
+streamlit
+
+# Environment Management
+python-dotenv
+
+# Jupyter
+jupyter
