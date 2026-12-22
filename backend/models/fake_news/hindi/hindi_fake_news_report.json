@@ -1,0 +1,141 @@
+{
+    "task": "Hindi Fake News Detection",
+    "best_model": "Passive-Aggressive",
+    "models": {
+        "Logistic Regression": {
+            "training_time": 26.3,
+            "validation": {
+                "accuracy": 0.9951652688702516,
+                "precision_macro": 0.9961250858921329,
+                "recall_macro": 0.9928093245778461,
+                "f1_macro": 0.994442940587508,
+                "confusion_matrix": [
+                    [
+                        3216,
+                        45
+                    ],
+                    [
+                        4,
+                        6870
+                    ]
+                ],
+                "classification_report": {
+                    "0": {
+                        "precision": 0.9987577639751553,
+                        "recall": 0.9862005519779209,
+                        "f1-score": 0.9924394383582781,
+                        "support": 3261.0
+                    },
+                    "1": {
+                        "precision": 0.9934924078091106,
+                        "recall": 0.9994180971777713,
+                        "f1-score": 0.996446442816738,
+                        "support": 6874.0
+                    },
+                    "accuracy": 0.9951652688702516,
+                    "macro avg": {
+                        "precision": 0.9961250858921329,
+                        "recall": 0.9928093245778461,
+                        "f1-score": 0.994442940587508,
+                        "support": 10135.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.9951865692750674,
+                        "recall": 0.9951652688702516,
+                        "f1-score": 0.9951571639278344,
+                        "support": 10135.0
+                    }
+                }
+            }
+        },
+        "Passive-Aggressive": {
+            "training_time": 25.38,
+            "validation": {
+                "accuracy": 0.9979279723729649,
+                "precision_macro": 0.9982314622496846,
+                "recall_macro": 0.9970218968372484,
+                "f1_macro": 0.9976234380960143,
+                "confusion_matrix": [
+                    [
+                        3243,
+                        18
+                    ],
+                    [
+                        3,
+                        6871
+                    ]
+                ],
+                "classification_report": {
+                    "0": {
+                        "precision": 0.9990757855822551,
+                        "recall": 0.9944802207911684,
+                        "f1-score": 0.9967727063162748,
+                        "support": 3261.0
+                    },
+                    "1": {
+                        "precision": 0.9973871389171143,
+                        "recall": 0.9995635728833285,
+                        "f1-score": 0.9984741698757539,
+                        "support": 6874.0
+                    },
+                    "accuracy": 0.9979279723729649,
+                    "macro avg": {
+                        "precision": 0.9982314622496846,
+                        "recall": 0.9970218968372484,
+                        "f1-score": 0.9976234380960143,
+                        "support": 10135.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.9979304716033524,
+                        "recall": 0.9979279723729649,
+                        "f1-score": 0.9979267132731431,
+                        "support": 10135.0
+                    }
+                }
+            }
+        }
+    },
+    "test_evaluation": {
+        "accuracy": 0.9972372964972867,
+        "precision_macro": 0.9969950814241617,
+        "recall_macro": 0.996674535629918,
+        "f1_macro": 0.9968345789180145,
+        "confusion_matrix": [
+            [
+                3246,
+                16
+            ],
+            [
+                12,
+                6861
+            ]
+        ],
+        "classification_report": {
+            "0": {
+                "precision": 0.996316758747698,
+                "recall": 0.9950950337216432,
+                "f1-score": 0.9957055214723927,
+                "support": 3262.0
+            },
+            "1": {
+                "precision": 0.9976734041006253,
+                "recall": 0.998254037538193,
+                "f1-score": 0.9979636363636364,
+                "support": 6873.0
+            },
+            "accuracy": 0.9972372964972867,
+            "macro avg": {
+                "precision": 0.9969950814241617,
+                "recall": 0.996674535629918,
+                "f1-score": 0.9968345789180145,
+                "support": 10135.0
+            },
+            "weighted avg": {
+                "precision": 0.9972367610674484,
+                "recall": 0.9972372964972867,
+                "f1-score": 0.9972368508900066,
+                "support": 10135.0
+            }
+        }
+    }
+}

@@ -1,0 +1,164 @@
+{
+    "task": "Fake News Detection",
+    "best_model": "Passive-Aggressive",
+    "models": {
+        "Logistic Regression": {
+            "training_time_seconds": 27.17,
+            "validation": {
+                "accuracy": 0.9878942881500427,
+                "precision_macro": 0.9881546409573626,
+                "recall_macro": 0.9874761588111858,
+                "f1_macro": 0.9877998541484672,
+                "classification_report": {
+                    "0": {
+                        "precision": 0.9909876079609463,
+                        "recall": 0.9825018615040954,
+                        "f1-score": 0.9867264909328847,
+                        "support": 2686.0
+                    },
+                    "1": {
+                        "precision": 0.9853216739537789,
+                        "recall": 0.9924504561182762,
+                        "f1-score": 0.9888732173640495,
+                        "support": 3179.0
+                    },
+                    "accuracy": 0.9878942881500427,
+                    "macro avg": {
+                        "precision": 0.9881546409573626,
+                        "recall": 0.9874761588111858,
+                        "f1-score": 0.9877998541484672,
+                        "support": 5865.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.9879165074990903,
+                        "recall": 0.9878942881500427,
+                        "f1-score": 0.9878900788825306,
+                        "support": 5865.0
+                    }
+                },
+                "confusion_matrix": [
+                    [
+                        2639,
+                        47
+                    ],
+                    [
+                        24,
+                        3155
+                    ]
+                ],
+                "roc_auc": 0.9989798325149899
+            }
+        },
+        "Passive-Aggressive": {
+            "training_time_seconds": 26.18,
+            "validation": {
+                "accuracy": 0.996078431372549,
+                "precision_macro": 0.9961528565975584,
+                "recall_macro": 0.9959494865434159,
+                "f1_macro": 0.9960497214716139,
+                "classification_report": {
+                    "0": {
+                        "precision": 0.9970138111235536,
+                        "recall": 0.994415487714073,
+                        "f1-score": 0.995712954333644,
+                        "support": 2686.0
+                    },
+                    "1": {
+                        "precision": 0.995291902071563,
+                        "recall": 0.9974834853727588,
+                        "f1-score": 0.9963864886095837,
+                        "support": 3179.0
+                    },
+                    "accuracy": 0.996078431372549,
+                    "macro avg": {
+                        "precision": 0.9961528565975584,
+                        "recall": 0.9959494865434159,
+                        "f1-score": 0.9960497214716139,
+                        "support": 5865.0
+                    },
+                    "weighted avg": {
+                        "precision": 0.9960804865069673,
+                        "recall": 0.996078431372549,
+                        "f1-score": 0.996078029433936,
+                        "support": 5865.0
+                    }
+                },
+                "confusion_matrix": [
+                    [
+                        2671,
+                        15
+                    ],
+                    [
+                        8,
+                        3171
+                    ]
+                ],
+                "roc_auc": 0.9998091065319059
+            }
+        }
+    },
+    "test_evaluation": {
+        "accuracy": 0.9972719522591645,
+        "precision_macro": 0.9973705257519052,
+        "recall_macro": 0.9971370664288188,
+        "f1_macro": 0.9972518995980464,
+        "classification_report": {
+            "0": {
+                "precision": 0.9985063480209111,
+                "recall": 0.9955323901712584,
+                "f1-score": 0.9970171513795675,
+                "support": 2686.0
+            },
+            "1": {
+                "precision": 0.9962347034828993,
+                "recall": 0.9987417426863794,
+                "f1-score": 0.9974866478165253,
+                "support": 3179.0
+            },
+            "accuracy": 0.9972719522591645,
+            "macro avg": {
+                "precision": 0.9973705257519052,
+                "recall": 0.9971370664288188,
+                "f1-score": 0.9972518995980464,
+                "support": 5865.0
+            },
+            "weighted avg": {
+                "precision": 0.9972750508365396,
+                "recall": 0.9972719522591645,
+                "f1-score": 0.9972716320569909,
+                "support": 5865.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                2674,
+                12
+            ],
+            [
+                4,
+                3175
+            ]
+        ],
+        "roc_auc": 0.9997588652449046
+    },
+    "label_mapping": {
+        "0": "Fake",
+        "1": "Real"
+    },
+    "input_features": [
+        "headline",
+        "article"
+    ],
+    "tfidf_configuration": {
+        "ngram_range": [
+            1,
+            2
+        ],
+        "max_features": 150000,
+        "min_df": 2,
+        "max_df": 0.98,
+        "sublinear_tf": true,
+        "strip_accents": "unicode",
+        "dtype": "float32"
+    }
+}
