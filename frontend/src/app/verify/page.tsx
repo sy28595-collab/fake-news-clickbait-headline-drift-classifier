@@ -121,16 +121,10 @@ export default function VerifyPage() {
         </div>
 
         <div className="nvx-heading-support">
-          <span className="nvx-support-label">AI-POWERED NEWS ANALYSIS</span>
           <p>
-            Analyze news articles and headlines with intelligent NLP models
-            to identify fake-news and clickbait signals.
+            Analyze news articles and headlines
+            <span> (fake-news and clickbait)</span>
           </p>
-          <div className="nvx-language-support">
-            <span>ENGLISH</span>
-            <i />
-            <span>HINDI</span>
-          </div>
         </div>
       </header>
 
