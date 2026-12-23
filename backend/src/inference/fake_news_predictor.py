@@ -123,9 +123,18 @@ class FakeNewsPredictor:
             model.predict([text])[0]
         )
 
-        decision_score = float(
-            model.decision_function([text])[0]
-        )
+        if not hasattr(model, "predict_proba"):
+            raise RuntimeError(
+                "The loaded model is not calibrated. Retrain it with the updated training script."
+            )
+
+        probabilities = model.predict_proba([text])[0]
+        classes = list(model.classes_)
+        real_index = classes.index(1)
+        fake_index = classes.index(0)
+        real_probability = float(probabilities[real_index])
+        fake_probability = float(probabilities[fake_index])
+        confidence = float(probabilities[classes.index(prediction)])
 
         label = "Real" if prediction == 1 else "Fake"
 
@@ -134,9 +143,12 @@ class FakeNewsPredictor:
             "language": language,
             "prediction": prediction,
             "label": label,
-            "decision_score": round(decision_score, 4),
-            "model": "Passive-Aggressive",
-            "model_version": "1.0",
+            "confidence": round(confidence, 4),
+            "confidence_percent": round(confidence * 100, 2),
+            "real_probability": round(real_probability, 4),
+            "fake_probability": round(fake_probability, 4),
+            "model": "Calibrated Passive-Aggressive",
+            "model_version": "1.1-calibrated",
             "status": "success"
         }
 
