@@ -299,10 +299,10 @@ export default function VerifyPage() {
               <article className="nvx-analysis-result" aria-live="polite">
                 <h3>Model Results</h3>
                 {analysisResult.fakeNews && (
-                  <p><strong>Fake News:</strong> {analysisResult.fakeNews.label} · {analysisResult.fakeNews.language.toUpperCase()} · Decision score {analysisResult.fakeNews.decision_score}</p>
+                  <p><strong>Fake News:</strong> {analysisResult.fakeNews.label} · {analysisResult.fakeNews.language.toUpperCase()} · Confidence {analysisResult.fakeNews.confidence_percent}%</p>
                 )}
                 {analysisResult.clickbait && (
-                  <p><strong>Clickbait:</strong> {analysisResult.clickbait.prediction === 1 ? "Clickbait detected" : "Not classified as clickbait"} · Decision score {analysisResult.clickbait.decision_score}</p>
+                  <p><strong>Clickbait:</strong> {analysisResult.clickbait.prediction === 1 ? "Clickbait detected" : "Not classified as clickbait"} · Confidence {analysisResult.clickbait.confidence_percent}%</p>
                 )}
                 <small>Decision scores are model margins, not calibrated probabilities.</small>
               </article>
