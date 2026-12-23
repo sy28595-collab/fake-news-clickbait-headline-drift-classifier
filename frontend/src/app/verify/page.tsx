@@ -310,23 +310,6 @@ export default function VerifyPage() {
             </p>
           </article>
 
-          {/* EXPLANATION */}
-          <article className="nvx-card">
-            <div className="nvx-card-heading">
-              <div className="nvx-icon soft">
-                <Sparkles size={19} />
-              </div>
-              <div>
-                <span className="nvx-overline">AI INSIGHTS</span>
-                <h3>AI Explanation</h3>
-              </div>
-            </div>
-            <p className="nvx-empty">
-              The system will explain why the model classified
-              the news in a particular category.
-            </p>
-          </article>
-
         </div>
 
         {/* RIGHT COLUMN */}
@@ -376,17 +359,17 @@ export default function VerifyPage() {
 
             <button
               type="button"
-              className="nvx-summary-launcher"
+              className="nvx-summary-launcher nvx-explanation-launcher"
               onClick={() => {
                 setSummaryOpen(true);
                 setSummaryMinimized(false);
               }}
             >
-              <span className="nvx-summary-launch-icon"><Newspaper size={20} /></span>
+              <span className="nvx-summary-launch-icon"><Sparkles size={20} /></span>
               <span className="nvx-summary-launch-copy">
-                <small>MODEL INSIGHTS</small>
-                <strong>AI Detection Summary</strong>
-                <em>Open summary workspace</em>
+                <small>AI INSIGHTS</small>
+                <strong>AI Explanation</strong>
+                <em>Open the detailed explanation workspace</em>
               </span>
               <span className="nvx-summary-launch-status">AWAITING ANALYSIS</span>
               <ArrowRight size={18} />
@@ -464,8 +447,8 @@ export default function VerifyPage() {
           >
             <header className="nvx-summary-window-header">
               <div>
-                <span className="nvx-overline">NEWSVERIFY AI · MODEL INSIGHTS</span>
-                <h2 id="nvx-summary-title">AI Detection Summary</h2>
+                <span className="nvx-overline">NEWSVERIFY AI · AI INSIGHTS</span>
+                <h2 id="nvx-summary-title">AI Explanation</h2>
               </div>
               <div className="nvx-window-controls">
                 <button
@@ -530,7 +513,7 @@ export default function VerifyPage() {
           onClick={() => setSummaryMinimized(false)}
         >
           <Newspaper size={17} />
-          <span>AI Detection Summary</span>
+          <span>AI Explanation</span>
           <Maximize2 size={15} />
         </button>
       )}
