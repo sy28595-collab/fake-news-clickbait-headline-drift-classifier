@@ -449,7 +449,7 @@ export default function VerifyPage() {
       </section>
 
       {/* HISTORY */}
-      <section className="nvx-history">
+      <section className="nvx-history" id="history">
 
         <div className="nvx-section-heading">
           <div>
