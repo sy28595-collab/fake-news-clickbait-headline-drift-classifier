@@ -5179,3 +5179,58 @@ html.dark .nvx-source-details small { color:#b9aab5; }
 @media(max-width:480px) {
   .nvx-history-item { grid-template-columns:1fr; }
 }
+
+
+/* Restore the semicircular model meters */
+.nvx-gauge {
+  width:100%;
+  max-width:170px;
+  margin:8px auto 0;
+  position:relative;
+}
+.nvx-gauge svg { display:block; width:100%; height:auto; overflow:visible; }
+.nvx-gauge-track {
+  fill:none;
+  stroke:rgba(180,160,180,.25);
+  stroke-width:8;
+  stroke-linecap:round;
+}
+.nvx-gauge-progress {
+  fill:none;
+  stroke-width:8;
+  stroke-linecap:round;
+  transition:stroke-dasharray .35s ease;
+}
+.nvx-gauge-needle {
+  stroke:#f8eee9;
+  stroke-width:2.5;
+  stroke-linecap:round;
+}
+.nvx-gauge-hub { fill:#f8eee9; stroke:rgba(20,10,20,.35); stroke-width:1; }
+.nvx-gauge-scale {
+  display:flex;
+  justify-content:space-between;
+  margin:-4px 12px 0;
+  color:#a99aa5;
+  font-size:9px;
+}
+.nvx-gauge-reading {
+  display:block;
+  margin-top:3px;
+  color:inherit;
+  font-size:15px;
+  font-weight:800;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.nvx-gauge-verdict {
+  display:block;
+  margin-top:7px;
+  font-size:12px;
+  text-align:center;
+}
+.nvx-gauge-card > h3 { margin-top:7px; }
+.nvx-gauge-card > p { min-height:30px; }
+@media(max-width:620px) {
+  .nvx-gauge { max-width:190px; }
+}
