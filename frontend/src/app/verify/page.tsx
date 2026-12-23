@@ -109,27 +109,29 @@ export default function VerifyPage() {
   return (
     <main className="nvx-page">
 
-      {/* HEADER */}
+      {/* SPLIT HERO HEADER */}
       <header className="nvx-page-heading">
-        <div>
+        <div className="nvx-heading-main">
           <span className="nvx-eyebrow">
-            <i /> NEWS INTELLIGENCE WORKSPACE
+            <i /> NEWS INTELLIGENCE
           </span>
-
           <h1>
-            Verify the <em>news.</em>
+            Know what's <em>true.</em>
           </h1>
-
-          <p>
-            Analyze news articles and headlines using AI-powered
-            fake news and clickbait detection.
-          </p>
         </div>
 
-        <span className="nvx-secure-pill">
-          <ShieldCheck size={16} />
-          AI POWERED ANALYSIS
-        </span>
+        <div className="nvx-heading-support">
+          <span className="nvx-support-label">AI-POWERED NEWS ANALYSIS</span>
+          <p>
+            Analyze news articles and headlines with intelligent NLP models
+            to identify fake-news and clickbait signals.
+          </p>
+          <div className="nvx-language-support">
+            <span>ENGLISH</span>
+            <i />
+            <span>HINDI</span>
+          </div>
+        </div>
       </header>
 
       {/* MAIN GRID */}
