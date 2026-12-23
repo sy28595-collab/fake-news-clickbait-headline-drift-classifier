@@ -7,16 +7,44 @@ import {
   Newspaper, XCircle, Minimize2, Maximize2, X
 } from "lucide-react";
 
-type GaugeProps = { title: string; color: string; result: string; description: string; detail?: string };
-function ScoreGauge({ title, color, result, description, detail }: GaugeProps) {
-  const ready = result !== "Awaiting analysis";
-  return <article className="nvx-gauge-card">
-    <div className="nvx-gauge-top"><span>MODEL OUTPUT</span><i style={{background:color}} /></div>
-    <div className="nvx-result-indicator" style={{borderColor:color}}><span style={{background:color}} /><strong>{result}</strong></div>
-    <h3>{title}</h3><p>{description}</p>
-    {detail && <small className="nvx-gauge-detail">{detail}</small>}
-    <span className="nvx-gauge-status">{ready ? "Analysis complete" : "Awaiting analysis"}</span>
-  </article>;
+type GaugeProps = {
+  title: string;
+  color: string;
+  result: string;
+  description: string;
+  detail?: string;
+  margin?: number;
+};
+
+function ScoreGauge({ title, color, result, description, detail, margin }: GaugeProps) {
+  const ready = margin !== undefined && Number.isFinite(margin);
+  // Display the raw model margin on a fixed -2 to +2 visual scale.
+  // This is deliberately not presented as a probability or confidence score.
+  const clamped = ready ? Math.max(-2, Math.min(2, margin)) : 0;
+  const angle = (clamped / 2) * 90;
+  return (
+    <article className="nvx-gauge-card">
+      <div className="nvx-gauge-top"><span>MODEL MARGIN</span><i style={{ background: color }} /></div>
+      <div className="nvx-gauge" role="img" aria-label={ready ? `${title} model margin ${margin}` : `${title} awaiting analysis`}>
+        <svg viewBox="0 0 160 94" aria-hidden="true">
+          <path d="M 15 82 A 65 65 0 0 1 145 82" className="nvx-gauge-track" />
+          <path d="M 15 82 A 65 65 0 0 1 145 82" className="nvx-gauge-progress" stroke={color}
+            pathLength="100" strokeDasharray={ready ? `${Math.max(0, Math.min(100, ((clamped + 2) / 4) * 100))} 100` : "0 100"} />
+          <g transform={`rotate(${angle} 80 82)`}>
+            <path d="M 80 82 L 80 29" className="nvx-gauge-needle" />
+          </g>
+          <circle cx="80" cy="82" r="5" className="nvx-gauge-hub" />
+        </svg>
+        <div className="nvx-gauge-scale"><span>-2</span><span>0</span><span>+2</span></div>
+      </div>
+      <strong className="nvx-gauge-reading">{ready ? margin?.toFixed(4) : "--"}</strong>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <strong className="nvx-gauge-verdict" style={{ color }}>{ready ? result : "Awaiting analysis"}</strong>
+      {detail && <small className="nvx-gauge-detail">{detail}</small>}
+      <span className="nvx-gauge-status">{ready ? "Analysis complete" : "Awaiting analysis"}</span>
+    </article>
+  );
 }
 
 export default function VerifyPage() {
@@ -375,9 +403,9 @@ export default function VerifyPage() {
             </div>
 
             <div className="nvx-gauge-grid">
-              <ScoreGauge title="Reliability" color="#26966f" result={analysisResult?.fakeNews ? (analysisResult.fakeNews.label === "Real" ? "Classified Real" : "Classified Fake") : "Awaiting analysis"} description="Fake-news model verdict" detail={analysisResult?.fakeNews ? `Model margin: ${analysisResult.fakeNews.decision_score}` : undefined} />
-              <ScoreGauge title="Fake News" color="#d95757" result={analysisResult?.fakeNews?.label || "Awaiting analysis"} description={analysisResult?.fakeNews ? `Language: ${analysisResult.fakeNews.language.toUpperCase()}` : "Fake-news classification"} detail={analysisResult?.fakeNews ? `Model: ${analysisResult.fakeNews.model}` : undefined} />
-              <ScoreGauge title="Clickbait" color="#e5a12d" result={analysisResult?.clickbait ? (analysisResult.clickbait.prediction === 1 ? "Detected" : "Not detected") : "Awaiting analysis"} description="Clickbait model verdict" detail={analysisResult?.clickbait ? `Model margin: ${analysisResult.clickbait.decision_score}` : undefined} />
+              <ScoreGauge title="Reliability" color="#26966f" result={analysisResult?.fakeNews ? (analysisResult.fakeNews.label === "Real" ? "Classified Real" : "Classified Fake") : "Awaiting analysis"} description="Fake-news model verdict" margin={analysisResult?.fakeNews ? analysisResult.fakeNews.decision_score : undefined} detail={analysisResult?.fakeNews ? `Model: ${analysisResult.fakeNews.model}` : undefined} />
+              <ScoreGauge title="Fake News" color="#d95757" result={analysisResult?.fakeNews?.label || "Awaiting analysis"} description={analysisResult?.fakeNews ? `Language: ${analysisResult.fakeNews.language.toUpperCase()}` : "Fake-news classification"} margin={analysisResult?.fakeNews?.decision_score} detail={analysisResult?.fakeNews ? `Model: ${analysisResult.fakeNews.model}` : undefined} />
+              <ScoreGauge title="Clickbait" color="#e5a12d" result={analysisResult?.clickbait ? (analysisResult.clickbait.prediction === 1 ? "Detected" : "Not detected") : "Awaiting analysis"} description="Clickbait model verdict" margin={analysisResult?.clickbait?.decision_score} detail={analysisResult?.clickbait ? `Model: ${analysisResult.clickbait.model}` : undefined} />
             </div>
             <p className="nvx-score-note">Classification labels and raw model margins are shown. Margins are not calibrated probabilities.</p>
 
