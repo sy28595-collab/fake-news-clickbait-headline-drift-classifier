@@ -438,6 +438,8 @@ def main():
     # Validation and test splits remain outside calibration fitting.
     from sklearn.calibration import CalibratedClassifierCV
 
+    best_model = trained_models[best_name]
+
     calibrated_model = CalibratedClassifierCV(
         estimator=best_model,
         method="sigmoid",
