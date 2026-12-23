@@ -4228,3 +4228,83 @@ html.dark .nvx-notice {
   .nvx-gauge-card { min-height:0; }
   .nvx-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+
+/* VERIFY DASHBOARD — ALIGNMENT + STRONGER CARD SURFACES */
+@media (min-width:1051px) {
+  /* Let all cards participate in one shared grid so both columns
+     start each corresponding section on exactly the same row. */
+  .nvx-workspace {
+    display:grid !important;
+    grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr) !important;
+    grid-auto-rows:auto;
+    align-items:stretch !important;
+    column-gap:clamp(18px,1.7vw,28px);
+    row-gap:clamp(16px,1.5vw,22px);
+  }
+  .nvx-left-column,
+  .nvx-right-column {
+    display:contents !important;
+  }
+
+  /* Row 1: news input / detection score meters */
+  .nvx-left-column > .nvx-input-card { grid-column:1; grid-row:1; }
+  .nvx-right-column > .nvx-meter-section { grid-column:2; grid-row:1; }
+
+  /* Row 2: statistics / highlighted words */
+  .nvx-left-column > .nvx-card:nth-child(2) { grid-column:1; grid-row:2; }
+  .nvx-right-column > .nvx-card:nth-child(2) { grid-column:2; grid-row:2; }
+
+  /* Row 3: source details / model summary */
+  .nvx-left-column > .nvx-card:nth-child(3) { grid-column:1; grid-row:3; }
+  .nvx-right-column > .nvx-card:nth-child(3) { grid-column:2; grid-row:3; }
+
+  /* Row 4: explanation */
+  .nvx-left-column > .nvx-card:nth-child(4) { grid-column:1; grid-row:4; }
+}
+
+/* Light theme cards: a little deeper peach/cream instead of near-white. */
+html:not(.dark) .nvx-card,
+html:not(.dark) .nvx-meter-section,
+html:not(.dark) .nvx-history {
+  background:linear-gradient(145deg,#fff3eb 0%,#fbe9df 100%) !important;
+  border:1px solid #f1d4c4 !important;
+  box-shadow:0 10px 28px rgba(104,55,34,.09) !important;
+}
+html:not(.dark) .nvx-gauge-card {
+  background:linear-gradient(155deg,#f9e8df 0%,#f3ddd2 100%) !important;
+  border-color:#eacbbb !important;
+}
+html:not(.dark) .nvx-stat-grid div,
+html:not(.dark) .nvx-highlight-empty,
+html:not(.dark) .nvx-history-empty {
+  background:#f8e9df !important;
+  border-color:#efd3c3 !important;
+}
+html:not(.dark) .nvx-input-card textarea,
+html:not(.dark) .nvx-url-input,
+html:not(.dark) .nvx-controls select {
+  background:#fff8f3 !important;
+  border-color:#eacbbb !important;
+}
+html:not(.dark) .nvx-tabs { background:#f1dfd5 !important; }
+html:not(.dark) .nvx-tabs button.active {
+  background:linear-gradient(100deg,#f97316,#ec4899) !important;
+  color:#fff !important;
+}
+html:not(.dark) .nvx-summary-row { border-color:#efd8cb !important; }
+
+/* Narrow layouts return to normal stacked columns. */
+@media(max-width:1050px) {
+  .nvx-left-column,
+  .nvx-right-column {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:16px;
+  }
+  .nvx-left-column > *,
+  .nvx-right-column > * {
+    grid-column:auto !important;
+    grid-row:auto !important;
+  }
+}
