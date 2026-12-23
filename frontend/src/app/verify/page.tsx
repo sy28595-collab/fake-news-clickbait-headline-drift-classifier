@@ -109,20 +109,14 @@ export default function VerifyPage() {
   return (
     <main className="nvx-page">
 
-      {/* SPLIT HERO HEADER */}
-      <header className="nvx-page-heading">
-        <div className="nvx-heading-main">
-          <h1>
-            Know what's <em>true.</em>
-          </h1>
-        </div>
-
-        <div className="nvx-heading-support">
-          <p>
-            Analyze news articles and headlines
-            <span> (fake-news and clickbait)</span>
-          </p>
-        </div>
+      {/* CENTERED VERIFY HEADER */}
+      <header className="nvx-page-heading nvx-centered-heading">
+        <h1>
+          Know what's <em>true.</em>
+        </h1>
+        <p>
+          Analyze news articles and headlines <span>(fake-news and clickbait)</span>
+        </p>
       </header>
 
       {/* MAIN GRID */}
