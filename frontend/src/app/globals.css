@@ -4308,3 +4308,139 @@ html:not(.dark) .nvx-summary-row { border-color:#efd8cb !important; }
     grid-row:auto !important;
   }
 }
+
+
+/* =========================================================
+   HOMEPAGE DAY / NIGHT THEME
+   The navbar toggle adds/removes html.dark. Apply that state
+   to the complete homepage, not only the shared navbar.
+========================================================= */
+
+/* DAY MODE — warm cream canvas with dark readable typography */
+html:not(.dark) body {
+  color:#1c1917;
+  background:#fffaf5 !important;
+}
+html:not(.dark) .nv-hero {
+  color:#1c1917 !important;
+  background:
+    radial-gradient(circle at 78% 42%,rgba(236,72,153,.12),transparent 34%),
+    radial-gradient(circle at 12% 8%,rgba(249,115,22,.12),transparent 34%),
+    linear-gradient(135deg,#fffaf5 0%,#fff1e8 58%,#fce8ed 100%) !important;
+}
+html:not(.dark) .nv-hero-copy,
+html:not(.dark) .nv-hero-copy h1 {
+  color:#1c1917 !important;
+}
+html:not(.dark) .nv-hero-copy h1 span {
+  color:transparent !important;
+  background:linear-gradient(100deg,#f97316,#ec4899);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+html:not(.dark) .nv-hero-copy > p {
+  color:#57534e !important;
+}
+html:not(.dark) .nv-eyebrow,
+html:not(.dark) .nv-section-tag,
+html:not(.dark) .nv-hero-points {
+  color:#9a3412 !important;
+}
+html:not(.dark) .nv-hero-points svg { color:#ec4899 !important; }
+html:not(.dark) .nv-visual-grid {
+  opacity:.35;
+  background-image:
+    linear-gradient(rgba(124,45,18,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,45,18,.08) 1px,transparent 1px);
+}
+html:not(.dark) .nv-orbit { border-color:rgba(249,115,22,.20) !important; }
+html:not(.dark) .nv-scanning-label {
+  color:#9a3412 !important;
+  background:rgba(255,255,255,.88) !important;
+  border-color:rgba(249,115,22,.25) !important;
+  box-shadow:0 8px 24px rgba(104,55,34,.08);
+}
+html:not(.dark) .nv-article-card {
+  color:#29201d !important;
+  background:rgba(255,255,255,.94) !important;
+  border-color:rgba(249,115,22,.25) !important;
+  box-shadow:0 15px 40px rgba(104,55,34,.13) !important;
+}
+html:not(.dark) .nv-article-card h4 { color:#29201d !important; }
+html:not(.dark) .nv-article-category { color:#c2410c !important; }
+html:not(.dark) .nv-article-bottom { color:#78716c !important; }
+html:not(.dark) .nv-visual-caption { color:#57534e !important; }
+html:not(.dark) .nv-visual-caption svg { color:#e8590c !important; }
+html:not(.dark) .nv-footer {
+  color:#57534e !important;
+  background:#f8e9df !important;
+  border-top:1px solid #efd8cb;
+}
+html:not(.dark) .nv-footer p,
+html:not(.dark) .nv-footer-inner > span { color:#78716c !important; }
+html:not(.dark) .nv-footer .nv-brand { color:#1c1917 !important; }
+
+/* NIGHT MODE — full plum canvas, cards and typography */
+html.dark body {
+  color:#fffaf5;
+  background:#160b14 !important;
+}
+html.dark .nv-hero {
+  color:#fffaf5 !important;
+  background:
+    radial-gradient(circle at 78% 42%,rgba(236,72,153,.16),transparent 34%),
+    radial-gradient(circle at 12% 8%,rgba(249,115,22,.13),transparent 34%),
+    linear-gradient(135deg,#160b14 0%,#231321 58%,#30172d 100%) !important;
+}
+html.dark .nv-hero-copy,
+html.dark .nv-hero-copy h1 { color:#fffaf5 !important; }
+html.dark .nv-hero-copy h1 span {
+  color:transparent !important;
+  background:linear-gradient(100deg,#fd8459,#ec4899);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+html.dark .nv-hero-copy > p { color:#d6d3d1 !important; }
+html.dark .nv-eyebrow,
+html.dark .nv-section-tag,
+html.dark .nv-hero-points { color:#fdba74 !important; }
+html.dark .nv-hero-points svg { color:#f9a8d4 !important; }
+html.dark .nv-visual-grid {
+  opacity:.22;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+}
+html.dark .nv-orbit { border-color:rgba(249,115,22,.20) !important; }
+html.dark .nv-scanning-label {
+  color:#fdba74 !important;
+  background:rgba(35,19,33,.92) !important;
+  border-color:rgba(249,115,22,.30) !important;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);
+}
+html.dark .nv-article-card {
+  color:#fffaf5 !important;
+  background:linear-gradient(145deg,rgba(58,35,54,.97),rgba(35,19,33,.98)) !important;
+  border-color:rgba(249,115,22,.30) !important;
+  box-shadow:0 16px 42px rgba(0,0,0,.38) !important;
+}
+html.dark .nv-article-card h4 { color:#fffaf5 !important; }
+html.dark .nv-article-category { color:#fdba74 !important; }
+html.dark .nv-article-bottom { color:#d6d3d1 !important; }
+html.dark .nv-article-card svg { color:#f9a8d4 !important; }
+html.dark .nv-visual-caption { color:#e7dce5 !important; }
+html.dark .nv-visual-caption svg { color:#fd8459 !important; }
+html.dark .nv-footer {
+  color:#fffaf5 !important;
+  background:#0f0810 !important;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+html.dark .nv-footer p,
+html.dark .nv-footer-inner > span { color:#b8aab6 !important; }
+html.dark .nv-footer .nv-brand { color:#fffaf5 !important; }
+
+/* Smoothly transition homepage surfaces when the theme changes */
+.nv-hero,.nv-hero-copy,.nv-hero-copy h1,.nv-hero-copy > p,
+.nv-hero-visual,.nv-article-card,.nv-scanning-label,.nv-footer {
+  transition:background .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
