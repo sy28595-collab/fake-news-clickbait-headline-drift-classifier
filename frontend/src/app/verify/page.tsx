@@ -481,7 +481,6 @@ export default function VerifyPage() {
           </article>)}
           <button type="button" className="nvx-history-clear" onClick={() => {setHistory([]); localStorage.removeItem("newsverify-history");}}>Clear history</button>
         </div> : <div className="nvx-history-empty"><History size={22}/><div><h3>No verification history yet</h3><p>Completed analyses are saved in this browser.</p></div></div>}
-        </div>
       </section>
 
       {summaryOpen && !summaryMinimized && (
