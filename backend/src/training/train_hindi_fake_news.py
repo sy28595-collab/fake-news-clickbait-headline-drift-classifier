@@ -123,7 +123,18 @@ def main():
         key=lambda name: results[name]["validation"]["f1_macro"]
     )
 
-    best_model = trained[best_name]
+    # Calibrate using stratified folds from training data only.
+    from sklearn.calibration import CalibratedClassifierCV
+
+    calibrated_model = CalibratedClassifierCV(
+        estimator=trained[best_name],
+        method="sigmoid",
+        cv=5,
+        ensemble=True,
+    )
+    calibrated_model.fit(X_train, y_train)
+    trained[best_name] = calibrated_model
+    best_model = calibrated_model
 
     test_metrics = evaluate(best_model, X_test, y_test)
 
