@@ -434,7 +434,19 @@ def main():
     print("\nFINAL TEST EVALUATION")
     print("=" * 55)
 
-    best_model = trained_models[best_name]
+    # Calibrate the selected classifier with stratified CV on the training split.
+    # Validation and test splits remain outside calibration fitting.
+    from sklearn.calibration import CalibratedClassifierCV
+
+    calibrated_model = CalibratedClassifierCV(
+        estimator=best_model,
+        method="sigmoid",
+        cv=5,
+        ensemble=True,
+    )
+    calibrated_model.fit(train["text"], train["label"])
+    trained_models[best_name] = calibrated_model
+    best_model = calibrated_model
 
     test_metrics = evaluate_model(
         best_model,
