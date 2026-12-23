@@ -4954,3 +4954,32 @@ html.dark .nvx-summary-window-body .nvx-summary-disclaimer {
   .nvx-summary-window-body { padding:18px; }
   .nvx-summary-report-grid { grid-template-columns:1fr; }
 }
+
+
+/* COMPACT SCORE PANEL + AI EXPLANATION CARD */
+.nvx-meter-section {
+  min-height:0 !important;
+  padding-bottom:18px !important;
+}
+.nvx-gauge-grid {
+  gap:10px !important;
+  margin-top:16px !important;
+}
+.nvx-gauge-card {
+  padding:13px 10px !important;
+  min-width:0;
+}
+.nvx-gauge {
+  max-width:190px !important;
+  margin:8px auto 0 !important;
+}
+.nvx-gauge-score { margin-top:0 !important; }
+.nvx-gauge-card h3 { margin-top:7px !important; }
+.nvx-gauge-card p { margin-top:3px !important; }
+.nvx-gauge-status { margin-top:9px !important; }
+.nvx-score-note { margin-top:12px !important; }
+.nvx-explanation-launcher { margin-top:14px !important; }
+@media(max-width:760px) {
+  .nvx-gauge-card { padding:12px !important; }
+  .nvx-gauge { max-width:220px !important; }
+}
