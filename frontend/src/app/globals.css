@@ -4637,3 +4637,61 @@ html:not(.dark) .nvx-heading-support p span { color:#e8590c !important; }
     font-size:15px !important;
   }
 }
+
+
+/* CENTERED VERIFY HERO — compact title with one-line subtitle */
+.nvx-page-heading.nvx-centered-heading {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:12px !important;
+  min-height:0 !important;
+  margin:0 auto clamp(24px,2.6vw,36px) !important;
+  padding:clamp(12px,1.5vw,20px) 12px 0 !important;
+  text-align:center !important;
+}
+.nvx-centered-heading h1 {
+  margin:0 !important;
+  color:#fffaf5 !important;
+  font-size:clamp(40px,4.2vw,58px) !important;
+  font-weight:880 !important;
+  line-height:1.05 !important;
+  letter-spacing:-2.2px !important;
+}
+.nvx-centered-heading h1 em {
+  color:transparent !important;
+  background:linear-gradient(100deg,#f97316 5%,#ec4899 95%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  font-style:normal;
+}
+.nvx-centered-heading p {
+  max-width:100%;
+  margin:0 !important;
+  color:#d6d3d1 !important;
+  font-size:clamp(15px,1.2vw,18px) !important;
+  font-weight:500;
+  line-height:1.5 !important;
+  white-space:nowrap;
+}
+.nvx-centered-heading p span { color:#fd9a78 !important; }
+html:not(.dark) .nvx-centered-heading h1 { color:#1c1917 !important; }
+html:not(.dark) .nvx-centered-heading p { color:#57534e !important; }
+html:not(.dark) .nvx-centered-heading p span { color:#e8590c !important; }
+
+@media(max-width:760px) {
+  .nvx-page-heading.nvx-centered-heading {
+    gap:9px !important;
+    margin-bottom:22px !important;
+    padding:8px 0 0 !important;
+  }
+  .nvx-centered-heading h1 {
+    font-size:clamp(36px,9vw,48px) !important;
+    letter-spacing:-1.6px !important;
+  }
+  .nvx-centered-heading p {
+    white-space:normal;
+    font-size:14px !important;
+  }
+}
