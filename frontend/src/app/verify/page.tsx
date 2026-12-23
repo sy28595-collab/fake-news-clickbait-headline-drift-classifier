@@ -81,6 +81,11 @@ export default function VerifyPage() {
   const [language, setLanguage] = useState("auto");
   const [detection, setDetection] = useState("both");
   const [notice, setNotice] = useState("");
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisResult, setAnalysisResult] = useState<{
+    fakeNews?: { label: string; language: string; decision_score: number; model: string };
+    clickbait?: { prediction: number; decision_score: number; model: string };
+  } | null>(null);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [summaryMinimized, setSummaryMinimized] = useState(false);
   const [summaryMaximized, setSummaryMaximized] = useState(false);
@@ -102,23 +107,68 @@ export default function VerifyPage() {
     : 0;
   const readingMinutes = wordCount ? Math.max(1, Math.ceil(wordCount / 200)) : 0;
 
-  const analyzeNews = () => {
-    if (!input.trim()) {
-      setNotice("Please enter news headline, article or URL.");
+  const analyzeNews = async () => {
+    const text = input.trim();
+    if (!text) {
+      setNotice("Please enter news headline or article.");
+      setAnalysisResult(null);
       return;
     }
 
-    if (
-      mode === "url" &&
-      !/^https?:\/\/\S+/i.test(input.trim())
-    ) {
-      setNotice("Please enter a valid HTTP or HTTPS URL.");
+    if (mode === "url") {
+      setNotice("URL extraction is not available yet. Please use Paste News and provide the article text.");
+      setAnalysisResult(null);
       return;
     }
 
-    setNotice(
-      "Input validated. Connect the FastAPI prediction endpoint to receive actual model results."
-    );
+    const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000").replace(/\\/$/, "");
+    const firstLine = text.split(/\\r?\\n/).map((line) => line.trim()).find(Boolean) || text;
+    const headline = firstLine.split(/(?<=[.!?])\\s+/)[0].slice(0, 1000);
+
+    setIsAnalyzing(true);
+    setNotice("");
+    setAnalysisResult(null);
+
+    try {
+      const nextResult: NonNullable<typeof analysisResult> = {};
+
+      if (detection === "both" || detection === "fake_news") {
+        const response = await fetch(`${apiBase}/api/v1/fake-news/predict`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            headline: text.length <= 1000 && !text.includes("\\n") ? text : headline,
+            article: text,
+            language,
+          }),
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload.success) {
+          throw new Error(payload.detail || "Fake News API request failed.");
+        }
+        nextResult.fakeNews = payload.data;
+      }
+
+      if (detection === "both" || detection === "clickbait") {
+        const response = await fetch(`${apiBase}/api/v1/clickbait/predict`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ headline }),
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload.success) {
+          throw new Error(payload.detail || "Clickbait API request failed.");
+        }
+        nextResult.clickbait = payload.data;
+      }
+
+      setAnalysisResult(nextResult);
+      setNotice("Analysis completed using the connected backend model(s).");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Analysis failed. Check that the FastAPI backend is running.");
+    } finally {
+      setIsAnalyzing(false);
+    }
   };
 
   return (
@@ -252,12 +302,26 @@ export default function VerifyPage() {
               </div>
             )}
 
+            {analysisResult && (
+              <article className="nvx-analysis-result" aria-live="polite">
+                <h3>Model Results</h3>
+                {analysisResult.fakeNews && (
+                  <p><strong>Fake News:</strong> {analysisResult.fakeNews.label} · {analysisResult.fakeNews.language.toUpperCase()} · Decision score {analysisResult.fakeNews.decision_score}</p>
+                )}
+                {analysisResult.clickbait && (
+                  <p><strong>Clickbait:</strong> {analysisResult.clickbait.prediction === 1 ? "Clickbait detected" : "Not classified as clickbait"} · Decision score {analysisResult.clickbait.decision_score}</p>
+                )}
+                <small>Decision scores are model margins, not calibrated probabilities.</small>
+              </article>
+            )}
+
             <button
               className="nvx-analyze-button"
               onClick={analyzeNews}
+              disabled={isAnalyzing}
             >
               <ScanSearch size={19} />
-              Analyze News
+              {isAnalyzing ? "Analyzing..." : "Analyze News"}
               <ArrowRight size={17} />
             </button>
 
@@ -529,23 +593,22 @@ export default function VerifyPage() {
             <div className="nvx-summary-window-body">
               <div className="nvx-summary-status">
                 <span className="nvx-summary-pulse" />
-                ANALYSIS NOT RUN
+                {analysisResult ? "MODEL ANALYSIS COMPLETE" : "AWAITING ANALYSIS"}
               </div>
-              <h3>Your AI-generated report will appear here</h3>
+              <h3>{analysisResult ? "Detection results" : "Your analysis report will appear here"}</h3>
               <p>
-                Enter a news headline or article and run the analysis. Once the
-                backend returns its predictions, this workspace can present the
-                model findings, confidence scores and explanation together.
+                {analysisResult
+                  ? "These results are returned by the connected prediction APIs. Decision scores are model margins, not probability estimates."
+                  : "Enter a news headline or article and run the analysis to view the trained model outputs here."}
               </p>
               <div className="nvx-summary-report-grid">
-                <div><small>FAKE NEWS</small><strong>Awaiting result</strong></div>
-                <div><small>CLICKBAIT</small><strong>Awaiting result</strong></div>
-                <div><small>HEADLINE CONSISTENCY</small><strong>Coming soon</strong></div>
-                <div><small>EVIDENCE CHECK</small><strong>Coming soon</strong></div>
+                <div><small>FAKE NEWS</small><strong>{analysisResult?.fakeNews?.label || "Not run"}</strong></div>
+                <div><small>CLICKBAIT</small><strong>{analysisResult?.clickbait ? (analysisResult.clickbait.prediction === 1 ? "Detected" : "Not detected") : "Not run"}</strong></div>
+                <div><small>HEADLINE CONSISTENCY</small><strong>Not connected</strong></div>
+                <div><small>EVIDENCE CHECK</small><strong>Not implemented</strong></div>
               </div>
               <p className="nvx-summary-disclaimer">
-                No prediction or AI-generated summary is shown until the analysis
-                API is connected and returns real results.
+                Fake News and Clickbait use their trained models. Headline Drift and external evidence verification are not included in this frontend request yet.
               </p>
             </div>
           </section>
