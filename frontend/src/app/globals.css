@@ -3109,3 +3109,127 @@ button {
     transition: none;
   }
 }
+
+/* =========================================
+   NEWSVERIFY GLOBAL THEME — NAVY / AMBER
+   Shared across Home, Verify and future pages
+========================================= */
+:root {
+  --nv-navy: #16284c;
+  --nv-navy-dark: #0c1931;
+  --nv-cream: #f2e8d8;
+  --nv-amber: #ffb547;
+}
+html, body { min-height: 100%; background: #0c1931; }
+body {
+  color: #f2e8d8;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,181,71,.08), transparent 35%),
+    linear-gradient(135deg, #0c1931, #16284c 72%, #101f3b);
+}
+.dark body { background: #0c1931; color: #f2e8d8; }
+
+/* One shared navbar on every route */
+.nv-navbar {
+  position: sticky; top: 0; z-index: 1000; width: 100%;
+  background: rgba(22,40,76,.94);
+  border-bottom: 1px solid rgba(255,181,71,.16);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.nv-navbar-inner {
+  width: min(1250px, calc(100% - 48px)); min-height: 76px;
+  margin: auto; display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.nv-brand { display:flex; align-items:center; gap:11px; color:#fff; text-decoration:none; font-size:20px; font-weight:850; letter-spacing:-.6px; }
+.nv-brand em { color:#ffb547; font-style:normal; }
+.nv-brand-icon { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; color:#0c1931; background:#ffb547; }
+.nv-nav-right,.nv-nav-links,.nv-nav-actions { display:flex; align-items:center; }
+.nv-nav-right { gap:30px; }
+.nv-nav-links { gap:32px; }
+.nv-nav-links a { color:#d9deea; text-decoration:none; font-size:14px; font-weight:650; transition:color .2s; }
+.nv-nav-links a:hover { color:#ffb547; }
+.nv-nav-actions { gap:12px; }
+.nv-theme-button,.nv-menu-button {
+  width:42px; height:42px; display:grid; place-items:center;
+  border:1px solid rgba(255,255,255,.2); border-radius:11px;
+  color:#fff; background:rgba(255,255,255,.04); cursor:pointer;
+}
+.nv-nav-cta,.nv-primary-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:13px 20px; border:0; border-radius:11px;
+  color:#0c1931; background:#ffb547; font-weight:850; text-decoration:none; cursor:pointer;
+  transition:transform .22s, box-shadow .22s;
+}
+.nv-nav-cta:hover,.nv-primary-button:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(255,181,71,.24); }
+.nv-menu-button { display:none; }
+
+/* Verify workspace uses the exact same dark theme */
+.nvx-page {
+  --nv-text: #f2e8d8;
+  --nv-navy: #f2e8d8;
+  width:min(1450px, calc(100% - 64px));
+  margin:0 auto; padding:42px 0 56px;
+  color:#f2e8d8;
+}
+.nvx-page-heading h1,.nvx-card h2,.nvx-card h3,.nvx-section-heading h2,
+.nvx-gauge-card h3,.nvx-history-empty h3 { color:#f2e8d8; }
+.nvx-page-heading h1 em { color:#ffb547; }
+.nvx-page-heading p,.nvx-empty,.nvx-gauge-card p,.nvx-score-note,
+.nvx-gauge-status,.nvx-history-empty p { color:#b9c4d7; }
+.nvx-eyebrow,.nvx-overline { color:#ffb547; }
+.nvx-secure-pill,.nvx-pending { color:#ffcf83; background:rgba(255,181,71,.09); border-color:rgba(255,181,71,.22); }
+.nvx-card,.nvx-meter-section,.nvx-history {
+  color:#f2e8d8; background:rgba(22,40,76,.88);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 16px 42px rgba(0,0,0,.16);
+}
+.nvx-icon { color:#ffcf83; background:rgba(255,181,71,.14); }
+.nvx-icon.soft { color:#dce6f7; background:rgba(255,255,255,.08); }
+.nvx-icon.amber { color:#ffcf83; background:rgba(255,181,71,.14); }
+.nvx-tabs { background:#0c1931; }
+.nvx-tabs button { color:#b9c4d7; }
+.nvx-tabs button.active { color:#0c1931; background:#ffb547; box-shadow:none; }
+.nvx-label,.nvx-controls label { color:#c2ccdc; }
+.nvx-input-card textarea,.nvx-url-input {
+  color:#f2e8d8; background:#0c1931; border-color:rgba(255,255,255,.14);
+}
+.nvx-input-card textarea::placeholder,.nvx-url-input::placeholder { color:#8796ad; }
+.nvx-controls select { color:#f2e8d8; background:#0c1931; border-color:rgba(255,255,255,.14); }
+.nvx-text-meta,.nvx-privacy { color:#9eacc2; }
+.nvx-stat-grid div,.nvx-highlight-empty,.nvx-history-empty {
+  background:rgba(12,25,49,.72); border-color:rgba(255,255,255,.12);
+}
+.nvx-stat-grid strong { color:#ffcf83; }
+.nvx-stat-grid span,.nvx-summary-row { color:#b9c4d7; }
+.nvx-gauge-card { background:linear-gradient(180deg,#1b3158,#142544); border-color:rgba(255,255,255,.1); }
+.nvx-gauge-track { stroke:#344866; }
+.nvx-gauge-needle,.nvx-gauge-hub { stroke:#f2e8d8; fill:#f2e8d8; }
+.nvx-gauge-hub { stroke:#16284c; }
+.nvx-gauge text,.nvx-gauge-score small { fill:#9eacc2; color:#9eacc2; }
+.nvx-gauge-score,.nvx-gauge-card h3 { color:#f2e8d8; }
+.nvx-gauge-status { color:#ffcf83; background:rgba(255,181,71,.1); }
+.nvx-summary-row { border-color:rgba(255,255,255,.1); }
+.nvx-summary-row b { color:#ffcf83; }
+.nvx-notice { color:#ffdfaa; background:rgba(255,181,71,.1); border:1px solid rgba(255,181,71,.2); }
+.nvx-footer { color:#9eacc2; }
+.nvx-footer b { color:#ffb547; }
+.nvx-analyze-button { color:#0c1931; background:#ffb547; }
+.nvx-analyze-button:hover { box-shadow:0 9px 25px rgba(255,181,71,.2); }
+
+@media(max-width:760px) {
+  .nv-navbar-inner { width:calc(100% - 32px); min-height:68px; }
+  .nv-nav-right { gap:10px; }
+  .nv-menu-button { display:grid; }
+  .nv-nav-links {
+    position:absolute; top:68px; left:14px; right:14px; z-index:1001;
+    display:flex; flex-direction:column; align-items:stretch; gap:0;
+    padding:10px 16px; border:1px solid rgba(255,255,255,.12); border-radius:14px;
+    background:#16284c; box-shadow:0 18px 42px rgba(0,0,0,.3);
+    opacity:0; visibility:hidden; transform:translateY(-8px); transition:.2s;
+  }
+  .nv-nav-links.open { opacity:1; visibility:visible; transform:translateY(0); }
+  .nv-nav-links a { padding:13px 4px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .nv-nav-links a:last-child { border-bottom:0; }
+  .nv-nav-cta { display:none; }
+  .nvx-page { width:calc(100% - 28px); padding:28px 0 42px; }
+}
