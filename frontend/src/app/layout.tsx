@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SiteNavbar from "@/components/SiteNavbar";
 
 export const metadata: Metadata = {
   title: "TruthLens AI | Fake News & Clickbait Detection",
@@ -21,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>{children}</body>
+      <body><SiteNavbar />{children}</body>
     </html>
   );
 }
