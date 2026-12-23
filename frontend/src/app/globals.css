@@ -3233,3 +3233,186 @@ body {
   .nv-nav-cta { display:none; }
   .nvx-page { width:calc(100% - 28px); padding:28px 0 42px; }
 }
+
+
+/* =========================================
+   SALESAI HOMEPAGE PALETTE — BLUE / CYAN
+   Applied consistently across the full NewsVerify project
+========================================= */
+:root {
+  --nv-navy: #0b1b3a;
+  --nv-navy-dark: #071a36;
+  --nv-blue: #0874f9;
+  --nv-cyan: #22c7f3;
+  --nv-page: #f3f7ff;
+  --nv-surface: #ffffff;
+  --nv-muted: #526783;
+  --nv-border: #dce8f7;
+  --nv-accent: #0874f9;
+}
+html, body { min-height:100%; background:#f3f7ff; }
+body {
+  color:#0b1b3a;
+  background:
+    radial-gradient(ellipse 48% 30% at 0% 0%,rgba(169,203,255,.34),transparent 74%),
+    radial-gradient(ellipse 48% 30% at 100% 0%,rgba(119,180,255,.28),transparent 74%),
+    linear-gradient(180deg,#f1f6ff 0%,#f8faff 48%,#f0f6ff 100%);
+}
+
+/* Shared navigation — aligned with SalesAI Agent homepage blue palette */
+.nv-navbar {
+  background:rgba(7,26,54,.96);
+  border-bottom:1px solid rgba(34,199,243,.18);
+}
+.nv-brand em { color:#22c7f3; }
+.nv-brand-icon { color:#fff; background:linear-gradient(135deg,#0874f9,#22c7f3); }
+.nv-nav-links a:hover { color:#22c7f3; }
+.nv-theme-button,.nv-menu-button {
+  border-color:rgba(197,217,243,.25);
+  color:#eaf5ff;
+  background:rgba(255,255,255,.06);
+}
+.nv-nav-cta,.nv-primary-button {
+  color:#fff;
+  background:linear-gradient(110deg,#0874ff,#2b9cff);
+  box-shadow:0 8px 22px rgba(8,116,249,.2);
+}
+.nv-nav-cta:hover,.nv-primary-button:hover { box-shadow:0 12px 28px rgba(8,116,249,.28); }
+
+/* Centered verification heading */
+.nvx-page {
+  --nv-text:#0b1b3a;
+  --nv-navy:#0b1b3a;
+  width:min(1450px,calc(100% - 64px));
+  margin:0 auto;
+  padding:42px 0 56px;
+  color:#0b1b3a;
+}
+.nvx-page-heading {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  margin:0 auto 34px;
+  text-align:center;
+}
+.nvx-page-heading > div {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.nvx-page-heading h1 {
+  margin:12px 0 9px;
+  color:#0b1b3a;
+  font-size:clamp(36px,4.2vw,54px);
+  font-weight:850;
+  line-height:1.08;
+  letter-spacing:-1.8px;
+}
+.nvx-page-heading h1 em {
+  color:transparent;
+  background:linear-gradient(90deg,#22c7f3,#0874ef 85%);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+.nvx-page-heading p {
+  max-width:680px;
+  margin:0;
+  color:#526783;
+  font-size:14px;
+  line-height:1.7;
+}
+.nvx-eyebrow,.nvx-overline {
+  color:#075bd8;
+}
+.nvx-eyebrow {
+  padding:8px 16px;
+  border:1px solid #d2e4ff;
+  border-radius:999px;
+  background:#e7f1ff;
+}
+.nvx-eyebrow i { background:#0874f9; }
+.nvx-secure-pill {
+  color:#075bd8;
+  border-color:#d2e4ff;
+  background:#e7f1ff;
+}
+
+/* Light blue workspace and white cards, matching SalesAI homepage */
+.nvx-card,.nvx-meter-section,.nvx-history {
+  color:#0b1b3a;
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(8,116,249,.10);
+  box-shadow:0 12px 34px rgba(11,27,58,.07);
+}
+.nvx-card h2,.nvx-card h3,.nvx-section-heading h2,
+.nvx-gauge-card h3,.nvx-history-empty h3 { color:#0b1b3a; }
+.nvx-icon {
+  color:#0874f9;
+  background:#e7f1ff;
+}
+.nvx-icon.soft { color:#0874f9; background:#f0f6ff; }
+.nvx-icon.amber { color:#0874f9; background:#e7f1ff; }
+.nvx-tabs { background:#edf4ff; }
+.nvx-tabs button { color:#526783; }
+.nvx-tabs button.active {
+  color:#fff;
+  background:linear-gradient(110deg,#0874ff,#2b9cff);
+  box-shadow:0 5px 14px rgba(8,116,249,.18);
+}
+.nvx-label,.nvx-controls label { color:#435574; }
+.nvx-input-card textarea,.nvx-url-input {
+  color:#0b1b3a;
+  background:#f8faff;
+  border-color:#dce8f7;
+}
+.nvx-input-card textarea::placeholder,.nvx-url-input::placeholder { color:#8296b2; }
+.nvx-controls select {
+  color:#0b1b3a;
+  background:#fff;
+  border-color:#dce8f7;
+}
+.nvx-text-meta,.nvx-privacy { color:#71839e; }
+.nvx-stat-grid div,.nvx-highlight-empty,.nvx-history-empty {
+  color:#435574;
+  background:#f3f7ff;
+  border-color:#dce8f7;
+}
+.nvx-stat-grid strong { color:#0874f9; }
+.nvx-stat-grid span,.nvx-summary-row { color:#526783; }
+.nvx-gauge-card {
+  background:linear-gradient(180deg,#f8faff,#edf4ff);
+  border-color:#dce8f7;
+}
+.nvx-gauge-track { stroke:#d2e4ff; }
+.nvx-gauge-needle { stroke:#0b1b3a; }
+.nvx-gauge-hub { fill:#0874f9; stroke:#fff; }
+.nvx-gauge text,.nvx-gauge-score small { fill:#71839e; color:#71839e; }
+.nvx-gauge-score,.nvx-gauge-card h3 { color:#0b1b3a; }
+.nvx-gauge-status {
+  color:#075bd8;
+  background:#e5f1ff;
+}
+.nvx-score-note,.nvx-gauge-card p,.nvx-history-empty p { color:#71839e; }
+.nvx-summary-row { border-color:#e7f1ff; }
+.nvx-summary-row b { color:#0874f9; }
+.nvx-notice {
+  color:#075bd8;
+  background:#e7f1ff;
+  border:1px solid #d2e4ff;
+}
+.nvx-footer { color:#71839e; }
+.nvx-footer b { color:#0874f9; }
+.nvx-analyze-button {
+  color:#fff;
+  background:linear-gradient(110deg,#0874ff,#2b9cff);
+}
+.nvx-analyze-button:hover { box-shadow:0 9px 25px rgba(8,116,249,.22); }
+
+@media(max-width:760px) {
+  .nvx-page { width:calc(100% - 28px); padding:28px 0 42px; }
+  .nvx-page-heading { align-items:center; text-align:center; }
+  .nvx-page-heading > div { align-items:center; }
+  .nv-nav-links { background:#0b1b3a; }
+}
