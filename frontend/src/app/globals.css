@@ -3416,3 +3416,288 @@ body {
   .nvx-page-heading > div { align-items:center; }
   .nv-nav-links { background:#0b1b3a; }
 }
+
+
+/* =========================================================
+   NEWSVERIFY — MATCH SALES AI AGENT OFFICIAL SITE THEME
+   Source reference: sales-ai-agent/frontend/css/site-theme.css
+   Orange / Coral / Pink / Cream / Plum
+========================================================= */
+:root {
+  --brand-50: #fff6f1;
+  --brand-100: #ffeadf;
+  --brand-200: #ffd0bb;
+  --brand-400: #fd8459;
+  --brand-500: #f97316;
+  --brand-600: #e8590c;
+  --accent-400: #f472b6;
+  --accent-500: #ec4899;
+  --accent-600: #db2777;
+  --site-bg: #fffaf5;
+  --site-surface: rgba(255,255,255,.78);
+  --site-surface-solid: #fff;
+  --site-text: #1c1917;
+  --site-text-2: #57534e;
+  --site-text-3: #78716c;
+  --site-plum: #160b14;
+  --site-plum-2: #231321;
+  --nv-orange: #f97316;
+  --nv-coral: #fd8459;
+  --nv-pink: #ec4899;
+  --nv-cream: #fffaf5;
+  --nv-plum: #160b14;
+}
+html, body { min-height:100%; }
+html body {
+  color:#1c1917;
+  background:
+    radial-gradient(46vw 46vw at -8% -10%,rgba(249,115,22,.12),transparent 65%),
+    radial-gradient(40vw 40vw at 108% 25%,rgba(236,72,153,.10),transparent 65%),
+    radial-gradient(36vw 36vw at 45% 115%,rgba(251,146,60,.08),transparent 65%),
+    #fffaf5;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+html.dark body {
+  color:#f5f5f4;
+  background:
+    radial-gradient(46vw 46vw at -8% -10%,rgba(249,115,22,.14),transparent 65%),
+    radial-gradient(40vw 40vw at 108% 25%,rgba(236,72,153,.12),transparent 65%),
+    #160b14;
+}
+::selection { background:rgba(236,72,153,.22); }
+
+/* Shared navbar */
+.nv-navbar {
+  background:rgba(255,250,245,.90);
+  border-bottom:1px solid rgba(124,45,18,.10);
+  box-shadow:0 1px 0 rgba(255,255,255,.6);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+}
+.nv-brand { color:#1c1917; }
+.nv-brand em { color:#ec4899; }
+.nv-brand-icon {
+  color:#fff;
+  background:linear-gradient(180deg,#fd8459,#ec4899);
+  box-shadow:0 0 12px rgba(236,72,153,.22);
+}
+.nv-nav-links a { color:#57534e; }
+.nv-nav-links a:hover { color:#1c1917; }
+.nv-theme-button,.nv-menu-button {
+  color:#1c1917;
+  border-color:rgba(124,45,18,.18);
+  background:rgba(255,255,255,.65);
+}
+.nv-nav-cta,.nv-primary-button {
+  color:#fff;
+  background:linear-gradient(110deg,#f97316,#ec4899);
+  box-shadow:0 8px 22px rgba(236,72,153,.20);
+}
+.nv-nav-cta:hover,.nv-primary-button:hover {
+  color:#fff;
+  box-shadow:0 12px 26px rgba(236,72,153,.30);
+}
+html.dark .nv-navbar {
+  background:rgba(22,11,20,.90);
+  border-bottom-color:rgba(255,255,255,.08);
+  box-shadow:none;
+}
+html.dark .nv-brand { color:#f5f5f4; }
+html.dark .nv-nav-links a { color:#d6d3d1; }
+html.dark .nv-nav-links a:hover { color:#fff; }
+html.dark .nv-theme-button,html.dark .nv-menu-button {
+  color:#f5f5f4;
+  border-color:rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);
+}
+
+/* Homepage — keep layout, apply official site palette */
+.nv-home,.nv-home main,.nv-hero,.nv-homepage {
+  color:#1c1917;
+}
+.nv-primary-button { border-radius:13px; }
+
+/* Verify page heading: centered horizontally */
+.nvx-page {
+  --nv-text:#1c1917;
+  --nv-navy:#1c1917;
+  width:min(1450px,calc(100% - 64px));
+  margin:0 auto;
+  padding:42px 0 56px;
+  color:#1c1917;
+}
+.nvx-page-heading {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:0 auto 34px;
+  text-align:center;
+}
+.nvx-page-heading > div {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.nvx-page-heading h1 {
+  margin:12px 0 9px;
+  color:#1c1917;
+  font-size:clamp(36px,4.2vw,54px);
+  font-weight:850;
+  line-height:1.08;
+  letter-spacing:-1.8px;
+}
+.nvx-page-heading h1 em {
+  color:transparent;
+  background:linear-gradient(100deg,#f97316,#ec4899);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+.nvx-page-heading p {
+  max-width:680px;
+  margin:0;
+  color:#57534e;
+  font-size:14px;
+  line-height:1.7;
+}
+.nvx-eyebrow {
+  padding:8px 16px;
+  color:#e8590c;
+  border:1px solid #ffeadf;
+  border-radius:999px;
+  background:#fff6f1;
+}
+.nvx-eyebrow i { background:#fd8459; }
+.nvx-overline { color:#e8590c; }
+.nvx-secure-pill {
+  color:#c2410c;
+  border-color:#ffd0bb;
+  background:#fff6f1;
+}
+
+/* Verify cards and form surfaces */
+.nvx-card,.nvx-meter-section,.nvx-history {
+  color:#1c1917;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(124,45,18,.10);
+  box-shadow:0 1px 2px rgba(67,20,7,.04),0 10px 28px -12px rgba(67,20,7,.14);
+}
+.nvx-card h2,.nvx-card h3,.nvx-section-heading h2,
+.nvx-gauge-card h3,.nvx-history-empty h3 { color:#1c1917; }
+.nvx-icon,.nvx-icon.amber {
+  color:#e8590c;
+  background:#fff6f1;
+}
+.nvx-icon.soft { color:#ec4899; background:#fdf2f8; }
+.nvx-tabs { background:#fff1e8; }
+.nvx-tabs button { color:#57534e; }
+.nvx-tabs button.active {
+  color:#fff;
+  background:linear-gradient(100deg,#f97316,#ec4899);
+  box-shadow:0 5px 14px rgba(236,72,153,.18);
+}
+.nvx-label,.nvx-controls label { color:#57534e; }
+.nvx-input-card textarea,.nvx-url-input {
+  color:#1c1917;
+  background:#fffaf5;
+  border-color:#ffd0bb;
+}
+.nvx-input-card textarea::placeholder,.nvx-url-input::placeholder { color:#a8a29e; }
+.nvx-controls select {
+  color:#1c1917;
+  background:#fff;
+  border-color:#ffd0bb;
+}
+.nvx-text-meta,.nvx-privacy { color:#78716c; }
+.nvx-stat-grid div,.nvx-highlight-empty,.nvx-history-empty {
+  color:#57534e;
+  background:#fffaf5;
+  border-color:#ffeadf;
+}
+.nvx-stat-grid strong { color:#f97316; }
+.nvx-stat-grid span,.nvx-summary-row { color:#57534e; }
+.nvx-gauge-card {
+  background:linear-gradient(180deg,#fff,#fff6f1);
+  border-color:#ffeadf;
+}
+.nvx-gauge-track { stroke:#ffd0bb; }
+.nvx-gauge-needle { stroke:#1c1917; }
+.nvx-gauge-hub { fill:#f97316; stroke:#fff; }
+.nvx-gauge text,.nvx-gauge-score small { fill:#78716c; color:#78716c; }
+.nvx-gauge-score,.nvx-gauge-card h3 { color:#1c1917; }
+.nvx-gauge-status { color:#c2410c; background:#fff1e8; }
+.nvx-score-note,.nvx-gauge-card p,.nvx-history-empty p { color:#78716c; }
+.nvx-summary-row { border-color:#ffeadf; }
+.nvx-summary-row b { color:#ec4899; }
+.nvx-pending {
+  color:#c2410c;
+  background:#fff1e8;
+  border-color:#ffd0bb;
+}
+.nvx-notice {
+  color:#9d174d;
+  background:#fdf2f8;
+  border:1px solid #f9a8d4;
+}
+.nvx-footer { color:#78716c; }
+.nvx-footer b { color:#f97316; }
+.nvx-analyze-button {
+  color:#fff;
+  background:linear-gradient(100deg,#f97316,#ec4899);
+  box-shadow:0 8px 22px rgba(236,72,153,.18);
+}
+.nvx-analyze-button:hover { box-shadow:0 12px 26px rgba(236,72,153,.28); }
+
+/* Dark mode follows SalesAI plum palette */
+html.dark .nvx-page { color:#f5f5f4; --nv-navy:#f5f5f4; }
+html.dark .nvx-page-heading h1,
+html.dark .nvx-card h2,html.dark .nvx-card h3,
+html.dark .nvx-section-heading h2,
+html.dark .nvx-gauge-card h3,
+html.dark .nvx-history-empty h3 { color:#f5f5f4; }
+html.dark .nvx-page-heading p,
+html.dark .nvx-label,html.dark .nvx-controls label,
+html.dark .nvx-text-meta,html.dark .nvx-privacy,
+html.dark .nvx-score-note,html.dark .nvx-gauge-card p,
+html.dark .nvx-history-empty p { color:#d6d3d1; }
+html.dark .nvx-card,html.dark .nvx-meter-section,html.dark .nvx-history {
+  color:#f5f5f4;
+  background:rgba(35,19,33,.78);
+  border-color:rgba(255,255,255,.08);
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.55);
+}
+html.dark .nvx-input-card textarea,html.dark .nvx-url-input,
+html.dark .nvx-controls select {
+  color:#f5f5f4;
+  background:#160b14;
+  border-color:rgba(255,255,255,.14);
+}
+html.dark .nvx-tabs { background:#160b14; }
+html.dark .nvx-tabs button { color:#d6d3d1; }
+html.dark .nvx-stat-grid div,html.dark .nvx-highlight-empty,
+html.dark .nvx-history-empty {
+  color:#d6d3d1;
+  background:rgba(22,11,20,.75);
+  border-color:rgba(255,255,255,.10);
+}
+html.dark .nvx-gauge-card {
+  background:linear-gradient(180deg,#2d1a2a,#231321);
+  border-color:rgba(255,255,255,.10);
+}
+html.dark .nvx-gauge-track { stroke:#574052; }
+html.dark .nvx-gauge-needle { stroke:#f5f5f4; }
+html.dark .nvx-gauge-hub { fill:#fd8459; stroke:#231321; }
+html.dark .nvx-gauge-score,html.dark .nvx-gauge-card h3 { color:#f5f5f4; }
+html.dark .nvx-summary-row { color:#d6d3d1; border-color:rgba(255,255,255,.10); }
+html.dark .nvx-footer { color:#a8a29e; }
+html.dark .nvx-pending { color:#fdba74; background:rgba(249,115,22,.12); border-color:rgba(249,115,22,.22); }
+html.dark .nvx-notice { color:#f9a8d4; background:rgba(236,72,153,.10); border-color:rgba(236,72,153,.20); }
+
+@media(max-width:760px) {
+  .nvx-page { width:calc(100% - 28px); padding:28px 0 42px; }
+  .nvx-page-heading,.nvx-page-heading > div { align-items:center; text-align:center; }
+  .nv-nav-links { background:#fffaf5; }
+  html.dark .nv-nav-links { background:#231321; }
+}
