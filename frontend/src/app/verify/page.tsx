@@ -90,6 +90,18 @@ export default function VerifyPage() {
     [input]
   );
 
+  const articleText = mode === "text" ? input.trim() : "";
+  const sentenceCount = articleText
+    ? (articleText.match(/[^.!?।]+[.!?।]?/g) || []).filter((part) => part.trim()).length
+    : 0;
+  const paragraphCount = articleText
+    ? articleText.split(/\n\s*\n/).filter((part) => part.trim()).length
+    : 0;
+  const averageSentenceLength = sentenceCount
+    ? Math.round(wordCount / sentenceCount)
+    : 0;
+  const readingMinutes = wordCount ? Math.max(1, Math.ceil(wordCount / 200)) : 0;
+
   const analyzeNews = () => {
     if (!input.trim()) {
       setNotice("Please enter news headline, article or URL.");
@@ -357,9 +369,14 @@ export default function VerifyPage() {
               No sample or fabricated scores are displayed.
             </p>
 
+
+          </section>
+
+          {/* AI DETECTION SUMMARY — INDEPENDENT CARD */}
+          <article className="nvx-card nvx-summary-card">
             <button
               type="button"
-              className="nvx-summary-launcher nvx-explanation-launcher"
+              className="nvx-summary-launcher"
               onClick={() => {
                 setSummaryOpen(true);
                 setSummaryMinimized(false);
@@ -368,13 +385,13 @@ export default function VerifyPage() {
               <span className="nvx-summary-launch-icon"><Sparkles size={20} /></span>
               <span className="nvx-summary-launch-copy">
                 <small>AI INSIGHTS</small>
-                <strong>AI Explanation</strong>
-                <em>Open the detailed explanation workspace</em>
+                <strong>AI Detection Summary</strong>
+                <em>Click to open the detailed analysis popup</em>
               </span>
               <span className="nvx-summary-launch-status">AWAITING ANALYSIS</span>
               <ArrowRight size={18} />
             </button>
-          </section>
+          </article>
 
           {/* HIGHLIGHTED WORDS */}
           <article className="nvx-card">
@@ -402,6 +419,32 @@ export default function VerifyPage() {
                 clickbait model will appear here.
               </p>
             </div>
+          </article>
+
+          {/* ARTICLE INSIGHTS */}
+          <article className="nvx-card nvx-article-insights">
+            <div className="nvx-card-heading">
+              <div className="nvx-icon soft">
+                <FileText size={19} />
+              </div>
+              <div>
+                <span className="nvx-overline">READING ANALYTICS</span>
+                <h3>Article Insights</h3>
+              </div>
+            </div>
+            <div className="nvx-insight-grid">
+              <div><strong>{mode === "text" ? sentenceCount : "--"}</strong><span>Sentences</span></div>
+              <div><strong>{mode === "text" ? paragraphCount : "--"}</strong><span>Paragraphs</span></div>
+              <div><strong>{mode === "text" && wordCount ? averageSentenceLength : "--"}</strong><span>Avg. words / sentence</span></div>
+              <div><strong>{mode === "text" && wordCount ? `${readingMinutes} min` : "--"}</strong><span>Reading time</span></div>
+            </div>
+            <p className="nvx-empty">
+              {mode === "url"
+                ? "Article insights will be calculated after the URL content is extracted."
+                : wordCount
+                ? "Reading metrics are calculated from the text you entered."
+                : "Paste an article to see its reading and structure metrics."}
+            </p>
           </article>
 
         </div>
