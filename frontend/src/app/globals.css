@@ -4021,3 +4021,210 @@ html.dark .nvx-notice { color:#f9a8d4; background:rgba(236,72,153,.10); border-c
 @media(prefers-reduced-motion:reduce) {
   .nvx-gauge-progress,.nvx-gauge-needle,.nvx-analyze-button { transition:none; }
 }
+
+
+/* =========================================================
+   FINAL VISUAL FIXES — HOMEPAGE + RESPONSIVE VERIFY + DARK MODE
+   These route-specific rules intentionally override legacy
+   declarations above until the stylesheet is fully refactored.
+========================================================= */
+
+/* Homepage: preserve the navy hero and guarantee readable copy.
+   The previous shared theme accidentally set .nv-hero text dark. */
+.nv-hero {
+  color:#f2e8d8 !important;
+  background:
+    radial-gradient(circle at 75% 45%,rgba(255,181,71,.10),transparent 32%),
+    linear-gradient(135deg,#0c1931 0%,#16284c 70%,#1a315c 100%) !important;
+}
+.nv-hero-copy,
+.nv-hero-copy h1 {
+  color:#f2e8d8 !important;
+}
+.nv-hero-copy h1 span {
+  color:#ffb547 !important;
+}
+.nv-hero-copy > p {
+  color:#c7cfdd !important;
+}
+.nv-hero-points { color:#d2d8e3 !important; }
+.nv-hero-points svg { color:#ffb547 !important; }
+
+/* Verify page: use the available monitor width, not a narrow
+   centered column. The page remains vertically scrollable. */
+.nvx-page {
+  width:100% !important;
+  max-width:none !important;
+  min-height:calc(100vh - 74px);
+  margin:0 auto;
+  padding:clamp(26px,3vw,44px) clamp(20px,3.2vw,56px) 48px;
+  background:transparent !important;
+}
+.nvx-page-heading,
+.nvx-workspace,
+.nvx-history,
+.nvx-footer {
+  width:100%;
+  max-width:1600px !important;
+}
+.nvx-page-heading {
+  align-items:center !important;
+  text-align:center !important;
+  margin-bottom:clamp(24px,2.5vw,36px);
+}
+.nvx-page-heading > div {
+  align-items:center !important;
+  text-align:center !important;
+}
+.nvx-page-heading h1 {
+  color:#1c1917;
+  font-size:clamp(38px,3.5vw,54px);
+}
+.nvx-page-heading p {
+  color:#57534e;
+  font-size:clamp(14px,1.05vw,16px);
+}
+.nvx-workspace {
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr) !important;
+  align-items:start;
+  gap:clamp(18px,1.7vw,28px);
+}
+.nvx-left-column,.nvx-right-column { gap:clamp(16px,1.5vw,22px); }
+.nvx-card,.nvx-meter-section,.nvx-history {
+  padding:clamp(20px,1.7vw,28px);
+}
+.nvx-input-card textarea { min-height:clamp(190px,20vh,260px); }
+.nvx-gauge-card { min-height:clamp(260px,27vh,310px); }
+.nvx-gauge { max-width:270px; }
+.nvx-card h2,.nvx-card h3 { font-size:clamp(17px,1.15vw,20px); }
+.nvx-section-heading h2 { font-size:clamp(20px,1.45vw,24px); }
+.nvx-label,.nvx-controls label { font-size:12px; }
+.nvx-input-card textarea,.nvx-url-input,.nvx-controls select { font-size:14px; }
+.nvx-empty,.nvx-score-note,.nvx-gauge-card p { font-size:12px; }
+
+/* Dark mode: remove the old cream page panel and make every
+   dashboard surface use the SalesAI plum palette consistently. */
+html.dark body {
+  color:#f5f5f4;
+  background:
+    radial-gradient(ellipse 48% 30% at 0% 0%,rgba(249,115,22,.12),transparent 74%),
+    radial-gradient(ellipse 48% 30% at 100% 0%,rgba(236,72,153,.10),transparent 74%),
+    #160b14 !important;
+}
+html.dark .nvx-page {
+  color:#f5f5f4 !important;
+  background:transparent !important;
+}
+html.dark .nvx-page-heading h1,
+html.dark .nvx-card h2,
+html.dark .nvx-card h3,
+html.dark .nvx-section-heading h2,
+html.dark .nvx-gauge-card h3,
+html.dark .nvx-history-empty h3 {
+  color:#fffaf5 !important;
+}
+html.dark .nvx-page-heading h1 em {
+  color:transparent !important;
+  background:linear-gradient(100deg,#fd8459,#ec4899) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+}
+html.dark .nvx-page-heading p,
+html.dark .nvx-empty,
+html.dark .nvx-label,
+html.dark .nvx-controls label,
+html.dark .nvx-text-meta,
+html.dark .nvx-privacy,
+html.dark .nvx-score-note,
+html.dark .nvx-gauge-card p,
+html.dark .nvx-history-empty p,
+html.dark .nvx-summary-row,
+html.dark .nvx-highlight-legend {
+  color:#d6d3d1 !important;
+}
+html.dark .nvx-card,
+html.dark .nvx-meter-section,
+html.dark .nvx-history {
+  color:#f5f5f4 !important;
+  background:linear-gradient(145deg,rgba(43,26,41,.97),rgba(35,19,33,.97)) !important;
+  border-color:rgba(255,255,255,.10) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.24) !important;
+}
+html.dark .nvx-gauge-card {
+  color:#f5f5f4 !important;
+  background:linear-gradient(160deg,#382438,#231321) !important;
+  border-color:rgba(255,255,255,.10) !important;
+}
+html.dark .nvx-input-card textarea,
+html.dark .nvx-url-input,
+html.dark .nvx-controls select {
+  color:#fffaf5 !important;
+  background:#160b14 !important;
+  border-color:rgba(255,255,255,.16) !important;
+}
+html.dark .nvx-input-card textarea::placeholder,
+html.dark .nvx-url-input::placeholder { color:#a8a29e !important; }
+html.dark .nvx-tabs { background:#160b14 !important; }
+html.dark .nvx-tabs button { color:#d6d3d1 !important; }
+html.dark .nvx-tabs button.active {
+  color:#fff !important;
+  background:linear-gradient(100deg,#f97316,#ec4899) !important;
+}
+html.dark .nvx-stat-grid div,
+html.dark .nvx-highlight-empty,
+html.dark .nvx-history-empty {
+  color:#d6d3d1 !important;
+  background:rgba(22,11,20,.82) !important;
+  border-color:rgba(255,255,255,.10) !important;
+}
+html.dark .nvx-stat-grid strong { color:#fdba74 !important; }
+html.dark .nvx-stat-grid span { color:#d6d3d1 !important; }
+html.dark .nvx-gauge-track { stroke:#62475d !important; }
+html.dark .nvx-gauge-needle { stroke:#fffaf5 !important; }
+html.dark .nvx-gauge-hub { fill:#fd8459 !important; stroke:#231321 !important; }
+html.dark .nvx-gauge text,
+html.dark .nvx-gauge-score small { fill:#d6d3d1 !important; color:#d6d3d1 !important; }
+html.dark .nvx-gauge-score { color:#fffaf5 !important; }
+html.dark .nvx-gauge-status {
+  color:#fdba74 !important;
+  background:rgba(249,115,22,.14) !important;
+}
+html.dark .nvx-summary-row { border-color:rgba(255,255,255,.10) !important; }
+html.dark .nvx-summary-row b { color:#f9a8d4 !important; }
+html.dark .nvx-highlight-empty p { color:#d6d3d1 !important; }
+html.dark .nvx-footer { color:#a8a29e !important; }
+html.dark .nvx-footer b { color:#fd8459 !important; }
+html.dark .nvx-secure-pill,
+html.dark .nvx-pending {
+  color:#fdba74 !important;
+  background:rgba(249,115,22,.12) !important;
+  border-color:rgba(249,115,22,.24) !important;
+}
+html.dark .nvx-notice {
+  color:#f9a8d4 !important;
+  background:rgba(236,72,153,.12) !important;
+  border-color:rgba(236,72,153,.24) !important;
+}
+
+/* Keep the two-column workspace on standard laptop/desktop screens.
+   Stack only when the available viewport is genuinely narrow. */
+@media(max-width:1050px) {
+  .nvx-page { padding-inline:24px; }
+  .nvx-workspace { grid-template-columns:minmax(0,1fr) !important; }
+  .nvx-left-column,.nvx-right-column { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:760px) {
+  .nvx-page { padding:26px 14px 38px; }
+  .nvx-page-heading { margin-bottom:24px; }
+  .nvx-page-heading h1 { font-size:clamp(34px,8vw,44px); }
+  .nvx-workspace { gap:15px; }
+  .nvx-left-column,.nvx-right-column { gap:15px; }
+  .nvx-card,.nvx-meter-section,.nvx-history { padding:18px; }
+  .nvx-controls { grid-template-columns:1fr; }
+  .nvx-gauge-card { min-height:245px; }
+}
+@media(max-width:430px) {
+  .nvx-gauge-grid { grid-template-columns:1fr; }
+  .nvx-gauge-card { min-height:0; }
+  .nvx-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
