@@ -121,9 +121,9 @@ export default function VerifyPage() {
       return;
     }
 
-    const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000").replace(/\\/$/, "");
-    const firstLine = text.split(/\\r?\\n/).map((line) => line.trim()).find(Boolean) || text;
-    const headline = firstLine.split(/(?<=[.!?])\\s+/)[0].slice(0, 1000);
+    const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+    const firstLine = text.split(/\r?\n/).map((line) => line.trim()).find(Boolean) || text;
+    const headline = firstLine.split(/(?<=[.!?])\s+/)[0].slice(0, 1000);
 
     setIsAnalyzing(true);
     setNotice("");
@@ -137,7 +137,7 @@ export default function VerifyPage() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            headline: text.length <= 1000 && !text.includes("\\n") ? text : headline,
+            headline: text.length <= 1000 && !text.includes("\n") ? text : headline,
             article: text,
             language,
           }),
