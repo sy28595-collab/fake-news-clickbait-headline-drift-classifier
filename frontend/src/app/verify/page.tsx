@@ -327,6 +327,8 @@ export default function VerifyPage() {
         {/* RIGHT COLUMN */}
         <div className="nvx-right-column">
 
+          {/* TOP RIGHT STACK: scores above, summary below */}
+          <div className="nvx-top-right-stack">
           {/* THREE METERS */}
           <section className="nvx-meter-section">
 
@@ -392,6 +394,7 @@ export default function VerifyPage() {
               <ArrowRight size={18} />
             </button>
           </article>
+          </div>
 
           {/* HIGHLIGHTED WORDS */}
           <article className="nvx-card">
