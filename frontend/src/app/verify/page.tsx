@@ -112,9 +112,6 @@ export default function VerifyPage() {
       {/* SPLIT HERO HEADER */}
       <header className="nvx-page-heading">
         <div className="nvx-heading-main">
-          <span className="nvx-eyebrow">
-            <i /> NEWS INTELLIGENCE
-          </span>
           <h1>
             Know what's <em>true.</em>
           </h1>
