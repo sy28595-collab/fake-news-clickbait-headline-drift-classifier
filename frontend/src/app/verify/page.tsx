@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import {
   Activity, ArrowRight, FileText, Globe2,
   History, Link2, ScanSearch, ShieldCheck, Sparkles,
-  Newspaper, XCircle
+  Newspaper, XCircle, Minimize2, Maximize2, X
 } from "lucide-react";
 
 type GaugeProps = {
@@ -81,6 +81,9 @@ export default function VerifyPage() {
   const [language, setLanguage] = useState("auto");
   const [detection, setDetection] = useState("both");
   const [notice, setNotice] = useState("");
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const [summaryMinimized, setSummaryMinimized] = useState(false);
+  const [summaryMaximized, setSummaryMaximized] = useState(false);
 
   const wordCount = useMemo(
     () => input.trim() ? input.trim().split(/\s+/).length : 0,
@@ -370,6 +373,24 @@ export default function VerifyPage() {
               Actual model scores will appear after backend analysis.
               No sample or fabricated scores are displayed.
             </p>
+
+            <button
+              type="button"
+              className="nvx-summary-launcher"
+              onClick={() => {
+                setSummaryOpen(true);
+                setSummaryMinimized(false);
+              }}
+            >
+              <span className="nvx-summary-launch-icon"><Newspaper size={20} /></span>
+              <span className="nvx-summary-launch-copy">
+                <small>MODEL INSIGHTS</small>
+                <strong>AI Detection Summary</strong>
+                <em>Open summary workspace</em>
+              </span>
+              <span className="nvx-summary-launch-status">AWAITING ANALYSIS</span>
+              <ArrowRight size={18} />
+            </button>
           </section>
 
           {/* HIGHLIGHTED WORDS */}
@@ -400,35 +421,6 @@ export default function VerifyPage() {
             </div>
           </article>
 
-          {/* DETECTION SUMMARY */}
-          <article className="nvx-card">
-
-            <div className="nvx-card-heading">
-              <div className="nvx-icon soft">
-                <Newspaper size={19} />
-              </div>
-
-              <div>
-                <span className="nvx-overline">MODEL INSIGHTS</span>
-                <h3>AI Detection Summary</h3>
-              </div>
-            </div>
-
-            {[
-              "Fake News Prediction",
-              "Clickbait Prediction",
-              "Headline Consistency",
-              "Evidence Verification"
-            ].map((item, index) => (
-              <div className="nvx-summary-row" key={item}>
-                <span>{item}</span>
-                <b>
-                  {index < 2 ? "Waiting" : "Coming Soon"}
-                </b>
-              </div>
-            ))}
-          </article>
-
         </div>
       </section>
 
@@ -456,6 +448,92 @@ export default function VerifyPage() {
           </div>
         </div>
       </section>
+
+      {summaryOpen && !summaryMinimized && (
+        <div
+          className="nvx-summary-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSummaryOpen(false);
+          }}
+        >
+          <section
+            className={`nvx-summary-window ${summaryMaximized ? "maximized" : ""}`}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="nvx-summary-title"
+          >
+            <header className="nvx-summary-window-header">
+              <div>
+                <span className="nvx-overline">NEWSVERIFY AI · MODEL INSIGHTS</span>
+                <h2 id="nvx-summary-title">AI Detection Summary</h2>
+              </div>
+              <div className="nvx-window-controls">
+                <button
+                  type="button"
+                  aria-label="Minimize summary"
+                  title="Minimize"
+                  onClick={() => setSummaryMinimized(true)}
+                >
+                  <Minimize2 size={16} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={summaryMaximized ? "Restore summary" : "Maximize summary"}
+                  title={summaryMaximized ? "Restore" : "Maximize"}
+                  onClick={() => setSummaryMaximized((value) => !value)}
+                >
+                  {summaryMaximized ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+                </button>
+                <button
+                  type="button"
+                  aria-label="Close summary"
+                  title="Close"
+                  onClick={() => {
+                    setSummaryOpen(false);
+                    setSummaryMaximized(false);
+                  }}
+                >
+                  <X size={17} />
+                </button>
+              </div>
+            </header>
+            <div className="nvx-summary-window-body">
+              <div className="nvx-summary-status">
+                <span className="nvx-summary-pulse" />
+                ANALYSIS NOT RUN
+              </div>
+              <h3>Your AI-generated report will appear here</h3>
+              <p>
+                Enter a news headline or article and run the analysis. Once the
+                backend returns its predictions, this workspace can present the
+                model findings, confidence scores and explanation together.
+              </p>
+              <div className="nvx-summary-report-grid">
+                <div><small>FAKE NEWS</small><strong>Awaiting result</strong></div>
+                <div><small>CLICKBAIT</small><strong>Awaiting result</strong></div>
+                <div><small>HEADLINE CONSISTENCY</small><strong>Coming soon</strong></div>
+                <div><small>EVIDENCE CHECK</small><strong>Coming soon</strong></div>
+              </div>
+              <p className="nvx-summary-disclaimer">
+                No prediction or AI-generated summary is shown until the analysis
+                API is connected and returns real results.
+              </p>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {summaryOpen && summaryMinimized && (
+        <button
+          type="button"
+          className="nvx-summary-minimized"
+          onClick={() => setSummaryMinimized(false)}
+        >
+          <Newspaper size={17} />
+          <span>AI Detection Summary</span>
+          <Maximize2 size={15} />
+        </button>
+      )}
 
       <footer className="nvx-footer">
         <span>NewsVerify <b>AI</b></span>
