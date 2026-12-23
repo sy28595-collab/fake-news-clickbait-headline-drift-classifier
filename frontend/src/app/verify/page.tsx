@@ -1,78 +1,22 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Activity, ArrowRight, FileText, Globe2,
   History, Link2, ScanSearch, ShieldCheck, Sparkles,
   Newspaper, XCircle, Minimize2, Maximize2, X
 } from "lucide-react";
 
-type GaugeProps = {
-  title: string;
-  color: string;
-  score: number | null;
-  description: string;
-};
-
-function ScoreGauge({ title, color, score, description }: GaugeProps) {
-  const value = score === null ? 0 : Math.min(100, Math.max(0, score));
-  const angle = -90 + value * 1.8;
-
-  return (
-    <article className="nvx-gauge-card">
-      <div className="nvx-gauge-top">
-        <span>AI MODEL SCORE</span>
-        <i style={{ background: color }} />
-      </div>
-
-      <svg viewBox="0 0 220 140" className="nvx-gauge">
-        <path
-          d="M 24 116 A 86 86 0 0 1 196 116"
-          className="nvx-gauge-track"
-        />
-
-        {score !== null && (
-          <path
-            d="M 24 116 A 86 86 0 0 1 196 116"
-            className="nvx-gauge-progress"
-            style={{
-              stroke: color,
-              strokeDasharray: `${value * 2.7} 270`,
-            }}
-          />
-        )}
-
-        <line
-          x1="110"
-          y1="116"
-          x2="110"
-          y2="39"
-          className="nvx-gauge-needle"
-          style={{
-            transform: `rotate(${score === null ? -90 : angle}deg)`,
-            transformOrigin: "110px 116px",
-          }}
-        />
-
-        <circle cx="110" cy="116" r="7" className="nvx-gauge-hub" />
-
-        <text x="24" y="137">0</text>
-        <text x="196" y="137" textAnchor="end">100</text>
-      </svg>
-
-      <div className="nvx-gauge-score">
-        {score === null ? "--" : value}
-        <small>/100</small>
-      </div>
-
-      <h3>{title}</h3>
-      <p>{description}</p>
-
-      <span className="nvx-gauge-status">
-        {score === null ? "Awaiting analysis" : "Analysis complete"}
-      </span>
-    </article>
-  );
+type GaugeProps = { title: string; color: string; result: string; description: string; detail?: string };
+function ScoreGauge({ title, color, result, description, detail }: GaugeProps) {
+  const ready = result !== "Awaiting analysis";
+  return <article className="nvx-gauge-card">
+    <div className="nvx-gauge-top"><span>MODEL OUTPUT</span><i style={{background:color}} /></div>
+    <div className="nvx-result-indicator" style={{borderColor:color}}><span style={{background:color}} /><strong>{result}</strong></div>
+    <h3>{title}</h3><p>{description}</p>
+    {detail && <small className="nvx-gauge-detail">{detail}</small>}
+    <span className="nvx-gauge-status">{ready ? "Analysis complete" : "Awaiting analysis"}</span>
+  </article>;
 }
 
 export default function VerifyPage() {
@@ -84,8 +28,13 @@ export default function VerifyPage() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<{
     fakeNews?: { label: string; language: string; decision_score: number; model: string };
-    clickbait?: { prediction: number; decision_score: number; model: string };
+    clickbait?: { headline?: string; prediction: number; decision_score: number; model: string };
+    headlineDrift?: { semantic_similarity: number; drift_analysis: { verdict: string; nli_label: string; nli_score: number } };
   } | null>(null);
+  const [history, setHistory] = useState<Array<{id:string;date:string;headline:string;fakeNews:string;clickbait:string;drift:string}>>([]);
+  useEffect(() => {
+    try { const saved = localStorage.getItem("newsverify-history"); if (saved) setHistory(JSON.parse(saved)); } catch { setHistory([]); }
+  }, []);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [summaryMinimized, setSummaryMinimized] = useState(false);
   const [summaryMaximized, setSummaryMaximized] = useState(false);
@@ -162,8 +111,26 @@ export default function VerifyPage() {
         nextResult.clickbait = payload.data;
       }
 
+      try {
+        const driftResponse = await fetch(`${apiBase}/api/v1/headline-drift/predict`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ headline, article: text }),
+        });
+        const driftPayload = await driftResponse.json();
+        if (driftResponse.ok && driftPayload.success) nextResult.headlineDrift = driftPayload.data;
+      } catch { /* Drift remains unavailable if the semantic service is offline. */ }
+
       setAnalysisResult(nextResult);
-      setNotice("Analysis completed using the connected backend model(s).");
+      const record = {
+        id: String(Date.now()), date: new Date().toLocaleString(), headline,
+        fakeNews: nextResult.fakeNews?.label || "Not run",
+        clickbait: nextResult.clickbait ? (nextResult.clickbait.prediction === 1 ? "Detected" : "Not detected") : "Not run",
+        drift: nextResult.headlineDrift?.drift_analysis.verdict || "Unavailable",
+      };
+      const updated = [record, ...history].slice(0, 20);
+      setHistory(updated);
+      localStorage.setItem("newsverify-history", JSON.stringify(updated));
+      setNotice("Analysis completed. Model results are displayed in the dashboard.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Analysis failed. Check that the FastAPI backend is running.");
     } finally {
@@ -380,10 +347,12 @@ export default function VerifyPage() {
               </div>
             </div>
 
-            <p className="nvx-empty">
-              Publisher, author, domain and publication date
-              will appear here after URL extraction is integrated.
-            </p>
+            <div className="nvx-source-details">
+              <p><strong>Input type:</strong> {mode === "text" ? "Pasted article text" : "News URL"}</p>
+              <p><strong>Domain:</strong> {mode === "url" ? (() => { try { return new URL(input).hostname; } catch { return "Invalid URL"; } })() : "Not supplied"}</p>
+              <p><strong>Publisher / author / date:</strong> Not available in pasted text.</p>
+              <small>Publisher metadata requires article extraction; it is not inferred from article body text.</small>
+            </div>
           </article>
 
         </div>
@@ -406,34 +375,11 @@ export default function VerifyPage() {
             </div>
 
             <div className="nvx-gauge-grid">
-
-              <ScoreGauge
-                title="Reliable"
-                color="#26966f"
-                score={null}
-                description="Reliability score"
-              />
-
-              <ScoreGauge
-                title="Fake"
-                color="#d95757"
-                score={null}
-                description="Fake news score"
-              />
-
-              <ScoreGauge
-                title="Clickbait"
-                color="#e5a12d"
-                score={null}
-                description="Clickbait score"
-              />
-
+              <ScoreGauge title="Reliability" color="#26966f" result={analysisResult?.fakeNews ? (analysisResult.fakeNews.label === "Real" ? "Classified Real" : "Classified Fake") : "Awaiting analysis"} description="Fake-news model verdict" detail={analysisResult?.fakeNews ? `Model margin: ${analysisResult.fakeNews.decision_score}` : undefined} />
+              <ScoreGauge title="Fake News" color="#d95757" result={analysisResult?.fakeNews?.label || "Awaiting analysis"} description={analysisResult?.fakeNews ? `Language: ${analysisResult.fakeNews.language.toUpperCase()}` : "Fake-news classification"} detail={analysisResult?.fakeNews ? `Model: ${analysisResult.fakeNews.model}` : undefined} />
+              <ScoreGauge title="Clickbait" color="#e5a12d" result={analysisResult?.clickbait ? (analysisResult.clickbait.prediction === 1 ? "Detected" : "Not detected") : "Awaiting analysis"} description="Clickbait model verdict" detail={analysisResult?.clickbait ? `Model margin: ${analysisResult.clickbait.decision_score}` : undefined} />
             </div>
-
-            <p className="nvx-score-note">
-              Actual model scores will appear after backend analysis.
-              No sample or fabricated scores are displayed.
-            </p>
+            <p className="nvx-score-note">Classification labels and raw model margins are shown. Margins are not calibrated probabilities.</p>
 
 
           </section>
@@ -454,7 +400,7 @@ export default function VerifyPage() {
                 <strong>AI Detection Summary</strong>
                 <em>Click to open the detailed analysis popup</em>
               </span>
-              <span className="nvx-summary-launch-status">AWAITING ANALYSIS</span>
+              <span className="nvx-summary-launch-status">{analysisResult ? "ANALYSIS COMPLETE" : "AWAITING ANALYSIS"}</span>
               <ArrowRight size={18} />
             </button>
           </article>
@@ -480,11 +426,11 @@ export default function VerifyPage() {
             </div>
 
             <div className="nvx-highlight-empty">
-              <ScanSearch size={23} />
-              <p>
-                Suspicious words and phrases detected by the
-                clickbait model will appear here.
-              </p>
+              {analysisResult?.clickbait ? <div className="nvx-highlight-result">
+                <strong>{analysisResult.clickbait.prediction === 1 ? "Clickbait classification: Detected" : "Clickbait classification: Not detected"}</strong>
+                <p>Analyzed headline: {analysisResult.clickbait.headline || "See submitted headline."}</p>
+                <small>Word-level explanations are not returned by the current clickbait model.</small>
+              </div> : <><ScanSearch size={23} /><p>Run Clickbait Detection to see the model verdict here.</p></>}
             </div>
           </article>
 
@@ -526,19 +472,15 @@ export default function VerifyPage() {
             <h2>Verification History</h2>
           </div>
 
-          <span className="nvx-pending">0 RECORDS</span>
+          <span className="nvx-pending">{history.length} RECORDS</span>
         </div>
-
-        <div className="nvx-history-empty">
-          <History size={22} />
-
-          <div>
-            <h3>No verification history yet</h3>
-            <p>
-              Your completed news analysis records will
-              appear here after history storage is integrated.
-            </p>
-          </div>
+        {history.length ? <div className="nvx-history-list">
+          {history.map((item) => <article className="nvx-history-item" key={item.id}>
+            <div><strong>{item.headline}</strong><small>{item.date}</small></div>
+            <span>Fake News: {item.fakeNews}</span><span>Clickbait: {item.clickbait}</span><span>Headline: {item.drift}</span>
+          </article>)}
+          <button type="button" className="nvx-history-clear" onClick={() => {setHistory([]); localStorage.removeItem("newsverify-history");}}>Clear history</button>
+        </div> : <div className="nvx-history-empty"><History size={22}/><div><h3>No verification history yet</h3><p>Completed analyses are saved in this browser.</p></div></div>}
         </div>
       </section>
 
