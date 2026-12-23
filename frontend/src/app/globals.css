@@ -5101,3 +5101,81 @@ html.dark .nvx-top-right-stack .nvx-summary-launcher {
   .nvx-top-right-stack { gap:12px; }
   .nvx-top-right-stack .nvx-gauge { max-width:210px !important; }
 }
+
+
+/* LIVE MODEL RESULT STATES */
+.nvx-result-indicator {
+  min-height:76px;
+  margin:12px 0 8px;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:1px solid;
+  border-radius:12px;
+  background:rgba(255,255,255,.035);
+  text-align:center;
+}
+.nvx-result-indicator > span {
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+  border-radius:50%;
+}
+.nvx-result-indicator strong {
+  font-size:clamp(12px,1vw,16px);
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.nvx-gauge-detail {
+  display:block;
+  margin-top:7px;
+  color:#9f929b;
+  font-size:10px;
+  overflow-wrap:anywhere;
+}
+.nvx-highlight-result {
+  width:100%;
+  text-align:left;
+  line-height:1.6;
+}
+.nvx-highlight-result strong { display:block; color:#e87936; font-size:13px; }
+.nvx-highlight-result p { margin-top:8px; overflow-wrap:anywhere; }
+.nvx-highlight-result small,
+.nvx-source-details small { display:block; margin-top:9px; color:#9b8d97; font-size:10px; }
+.nvx-source-details p { margin:8px 0; color:inherit; font-size:12px; overflow-wrap:anywhere; }
+.nvx-history-list { display:grid; gap:10px; margin-top:16px; }
+.nvx-history-item {
+  display:grid;
+  grid-template-columns:minmax(180px,1.5fr) repeat(3,minmax(100px,1fr));
+  gap:12px;
+  align-items:center;
+  padding:14px;
+  border:1px solid rgba(140,120,130,.18);
+  border-radius:12px;
+  background:rgba(249,115,22,.035);
+  font-size:11px;
+}
+.nvx-history-item > div { display:grid; gap:5px; min-width:0; }
+.nvx-history-item strong { overflow-wrap:anywhere; }
+.nvx-history-item small { color:#9b8d97; }
+.nvx-history-clear {
+  justify-self:end;
+  padding:8px 12px;
+  border:1px solid rgba(249,115,22,.35);
+  border-radius:8px;
+  color:inherit;
+  background:transparent;
+  cursor:pointer;
+}
+html.dark .nvx-result-indicator { background:rgba(255,255,255,.035); }
+html.dark .nvx-gauge-detail,
+html.dark .nvx-highlight-result small,
+html.dark .nvx-source-details small { color:#b9aab5; }
+@media(max-width:760px) {
+  .nvx-history-item { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:480px) {
+  .nvx-history-item { grid-template-columns:1fr; }
+}
