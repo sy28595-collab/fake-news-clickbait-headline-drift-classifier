@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import gsap from "gsap";
@@ -8,10 +8,6 @@ import gsap from "gsap";
 import {
   ShieldCheck,
   Search,
-  Sun,
-  Moon,
-  Menu,
-  X,
   ArrowRight,
   Newspaper,
   Globe,
@@ -218,71 +214,6 @@ function ArticleCard({
   );
 }
 
-function Navbar() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("newsverify-theme");
-    const dark = saved === "dark";
-
-    setDarkMode(dark);
-    document.documentElement.classList.toggle("dark", dark);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    localStorage.setItem(
-      "newsverify-theme",
-      darkMode ? "dark" : "light"
-    );
-  }, [darkMode]);
-
-  return (
-    <header className="nv-navbar">
-      <div className="nv-navbar-inner">
-        <a href="/" className="nv-brand">
-          <span className="nv-brand-icon">
-            <ShieldCheck size={23} />
-          </span>
-          <span>
-            NewsVerify <em>AI</em>
-          </span>
-        </a>
-
-        <div className="nv-nav-right">
-          <nav className={menuOpen ? "nv-nav-links open" : "nv-nav-links"}>
-            <a href="/" onClick={() => setMenuOpen(false)}>Home</a>
-            <a href="/verify#history" onClick={() => setMenuOpen(false)}>History</a>
-          </nav>
-
-          <div className="nv-nav-actions">
-          <button
-            className="nv-theme-button"
-            onClick={() => setDarkMode(!darkMode)}
-            aria-label="Toggle theme"
-          >
-            {darkMode ? <Sun size={19} /> : <Moon size={19} />}
-          </button>
-
-          <a href="/verify" className="nv-nav-cta">
-            Verify Now <ArrowRight size={16} />
-          </a>
-
-          <button
-            className="nv-menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-          </div>
-        </div>
-      </div>
-    </header>
-  );
-}
-
 export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -310,7 +241,6 @@ export default function Home() {
 
   return (
     <div ref={pageRef}>
-      <Navbar />
 
       <main>
         <section className="nv-hero" id="home">
@@ -335,9 +265,9 @@ export default function Home() {
               </p>
 
               <div className="nv-hero-actions">
-                <a href="/verify" className="nv-primary-button">
+                <Link href="/verify" className="nv-primary-button">
                   Verify Your News <ArrowRight size={18} />
-                </a>
+                </Link>
 
               </div>
 
@@ -399,10 +329,10 @@ export default function Home() {
 
       <footer className="nv-footer">
         <div className="nv-footer-inner">
-          <a href="#home" className="nv-brand">
+          <Link href="/" className="nv-brand">
             <span className="nv-brand-icon"><ShieldCheck size={21} /></span>
             <span>NewsVerify <em>AI</em></span>
-          </a>
+          </Link>
 
           <p>Intelligence for a more informed world.</p>
 
