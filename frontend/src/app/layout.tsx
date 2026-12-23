@@ -3,7 +3,7 @@ import "./globals.css";
 import SiteNavbar from "@/components/SiteNavbar";
 
 export const metadata: Metadata = {
-  title: "TruthLens AI | Fake News & Clickbait Detection",
+  title: "NewsVerify AI | Fake News & Clickbait Detection",
   description:
     "Analyze headlines, detect misinformation and identify clickbait with AI-powered NLP technology.",
   keywords: [
