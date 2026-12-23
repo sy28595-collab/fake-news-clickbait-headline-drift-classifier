@@ -4561,3 +4561,42 @@ html.dark .nvx-language-support { color:#f9a8d4 !important; }
     font-size:13px;
   }
 }
+
+
+/* Minimal split heading: no divider, eyebrow or language badges on right */
+.nvx-page-heading {
+  grid-template-columns:minmax(0,1fr) minmax(0,.82fr);
+  gap:clamp(36px,6vw,100px);
+}
+.nvx-heading-support {
+  min-height:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  justify-content:center;
+}
+.nvx-heading-support p {
+  max-width:540px;
+  margin:0 !important;
+  color:#d6d3d1;
+  font-size:clamp(18px,1.55vw,23px) !important;
+  font-weight:500;
+  line-height:1.65;
+  letter-spacing:-.25px;
+}
+.nvx-heading-support p span {
+  color:#fd9a78;
+  white-space:nowrap;
+}
+html:not(.dark) .nvx-heading-support p { color:#57534e !important; }
+html:not(.dark) .nvx-heading-support p span { color:#e8590c !important; }
+
+@media(max-width:760px) {
+  .nvx-page-heading {
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
+  }
+  .nvx-heading-support p {
+    font-size:16px !important;
+  }
+  .nvx-heading-support p span { white-space:normal; }
+}
