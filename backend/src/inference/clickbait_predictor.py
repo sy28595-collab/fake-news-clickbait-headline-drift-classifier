@@ -102,25 +102,27 @@ class ClickbaitPredictor:
             self.model.predict([headline])[0]
         )
 
-        decision_score = float(
-            self.model.decision_function([headline])[0]
-        )
+        if not hasattr(self.model, "predict_proba"):
+            raise RuntimeError(
+                "The loaded model is not calibrated. Retrain it with the updated training script."
+            )
+
+        probabilities = self.model.predict_proba([headline])[0]
+        classes = list(self.model.classes_)
+        predicted_index = classes.index(prediction)
+        confidence = float(probabilities[predicted_index])
+        clickbait_probability = float(probabilities[classes.index(1)])
+        non_clickbait_probability = float(probabilities[classes.index(0)])
 
         return {
-
             "headline": headline,
-
             "prediction": prediction,
-
-            "decision_score": round(
-                decision_score,
-                4,
-            ),
-
-            "model": "Passive-Aggressive",
-
-            "model_version": "1.0",
-
+            "confidence": round(confidence, 4),
+            "confidence_percent": round(confidence * 100, 2),
+            "clickbait_probability": round(clickbait_probability, 4),
+            "non_clickbait_probability": round(non_clickbait_probability, 4),
+            "model": "Calibrated Passive-Aggressive",
+            "model_version": "1.1-calibrated",
             "status": "success",
         }
 
