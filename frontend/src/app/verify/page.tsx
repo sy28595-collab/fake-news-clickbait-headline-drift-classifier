@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import {
-  Activity, ArrowRight, Clock3, FileText, Globe2,
+  Activity, ArrowRight, FileText, Globe2,
   History, Link2, ScanSearch, ShieldCheck, Sparkles,
   Newspaper, XCircle
 } from "lucide-react";
@@ -320,6 +320,23 @@ export default function VerifyPage() {
             </p>
           </article>
 
+          {/* EXPLANATION */}
+          <article className="nvx-card">
+            <div className="nvx-card-heading">
+              <div className="nvx-icon soft">
+                <Sparkles size={19} />
+              </div>
+              <div>
+                <span className="nvx-overline">AI INSIGHTS</span>
+                <h3>AI Explanation</h3>
+              </div>
+            </div>
+            <p className="nvx-empty">
+              The system will explain why the model classified
+              the news in a particular category.
+            </p>
+          </article>
+
         </div>
 
         {/* RIGHT COLUMN */}
@@ -423,26 +440,6 @@ export default function VerifyPage() {
                 </b>
               </div>
             ))}
-          </article>
-
-          {/* EXPLANATION */}
-          <article className="nvx-card">
-
-            <div className="nvx-card-heading">
-              <div className="nvx-icon soft">
-                <Sparkles size={19} />
-              </div>
-
-              <div>
-                <span className="nvx-overline">AI INSIGHTS</span>
-                <h3>AI Explanation</h3>
-              </div>
-            </div>
-
-            <p className="nvx-empty">
-              The system will explain why the model classified
-              the news in a particular category.
-            </p>
           </article>
 
         </div>
