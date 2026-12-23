@@ -5037,3 +5037,67 @@ html.dark .nvx-article-insights .nvx-insight-grid span { color:#c5b7c1; }
 @media(max-width:760px) {
   .nvx-article-insights .nvx-insight-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+
+/* TOP DASHBOARD: keep the meter and AI summary as two distinct cards */
+.nvx-top-right-stack {
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  align-content:stretch;
+  gap:14px;
+  min-width:0;
+  height:100%;
+}
+.nvx-top-right-stack > .nvx-meter-section {
+  min-height:0 !important;
+  height:auto !important;
+  display:block !important;
+  padding:18px !important;
+}
+.nvx-top-right-stack > .nvx-summary-card {
+  min-height:104px;
+  height:auto !important;
+  display:flex;
+  align-items:center;
+  padding:12px 16px !important;
+  border-radius:16px;
+}
+.nvx-top-right-stack .nvx-summary-launcher {
+  width:100%;
+  min-height:76px;
+  margin:0 !important;
+  padding:12px 14px !important;
+  border:1px solid rgba(249,115,22,.18) !important;
+  border-radius:12px;
+  background:linear-gradient(110deg,rgba(249,115,22,.07),rgba(236,72,153,.06)) !important;
+}
+.nvx-top-right-stack .nvx-gauge-grid {
+  margin-top:14px !important;
+  gap:9px !important;
+}
+.nvx-top-right-stack .nvx-gauge-card {
+  padding:10px 7px 12px !important;
+}
+.nvx-top-right-stack .nvx-gauge {
+  max-width:170px !important;
+  margin:7px auto -4px !important;
+}
+.nvx-top-right-stack .nvx-score-note {
+  margin-top:10px !important;
+  font-size:10px;
+}
+html.dark .nvx-top-right-stack > .nvx-summary-card {
+  background:#2b1d2b;
+  border-color:rgba(255,255,255,.10);
+}
+html.dark .nvx-top-right-stack .nvx-summary-launcher {
+  background:linear-gradient(110deg,rgba(249,115,22,.12),rgba(236,72,153,.10)) !important;
+}
+@media(max-width:900px) {
+  .nvx-top-right-stack { height:auto; }
+  .nvx-top-right-stack > .nvx-meter-section { min-height:0 !important; }
+}
+@media(max-width:620px) {
+  .nvx-top-right-stack { gap:12px; }
+  .nvx-top-right-stack .nvx-gauge { max-width:210px !important; }
+}
